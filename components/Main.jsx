@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  View,
+  Text,
+  Image,
+  ImageBackground,
+  Animated,
+  ActivityIndicator,
+} from "react-native";
+import { Screen } from "./Screen";
+import * as Font from "expo-font";
+import tarde from "./img/tarde.jpg";
+import noche from "./img/noche.jpg";
+import dia from "./img/dia.jpg";
+import favicon from "./img/favicon.png";
+
+const fetchFonts = () => {
+  return Font.loadAsync({
+    Sacramento: require("./fonts/Sacramento.ttf"),
+    MerriweatherItalic: require("./fonts/Merriweather-Italic.ttf"),
+  });
+};
+
+export function Main() {
+  const [fontLoaded, setFontLoaded] = useState(false);
+
+  useEffect(() => {
+    async function loadFonts() {
+      await fetchFonts();
+      setFontLoaded(true);
+    }
+    loadFonts();
+  }, []);
+
+  const fadeAniDia = useRef(new Animated.Value(1)).current;
+  const fadeAniTarde = useRef(new Animated.Value(0)).current;
+  const fadeAniNoche = useRef(new Animated.Value(0)).current;
+
+  const duration = 4000; // Duración de la animación de cada imagen (en milisegundos)
+  const visibleDuration = 4000; // Tiempo que cada imagen se mantiene visible antes de desvanecerse
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        // Día se desvanece y Tarde aparece
+        Animated.parallel([
+          Animated.timing(fadeAniDia, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniTarde, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+        ]),
+        Animated.delay(visibleDuration),
+
+        // Tarde se desvanece y Noche aparece
+        Animated.parallel([
+          Animated.timing(fadeAniTarde, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniNoche, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+        ]),
+        Animated.delay(visibleDuration),
+
+        // Noche se desvanece y Día aparece
+        Animated.parallel([
+          Animated.timing(fadeAniNoche, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniDia, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+        ]),
+        Animated.delay(visibleDuration),
+      ]),
+    ).start();
+  }, [fadeAniDia, fadeAniTarde, fadeAniNoche]);
+
+  let AnimatedImage = Animated.createAnimatedComponent(ImageBackground);
+
+  return (
+    <Screen>
+      {!fontLoaded ? (
+        <ActivityIndicator size="large" />
+      ) : (
+        <>
+          <AnimatedImage
+            id="dia"
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={dia}
+            alt="dia"
+            style={{
+              opacity: fadeAniDia,
+            }}
+          />
+          <AnimatedImage
+            id="tarde"
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={tarde}
+            alt="tarde"
+            style={{
+              opacity: fadeAniTarde,
+            }}
+          />
+          <AnimatedImage
+            id="noche"
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={noche}
+            alt="noche"
+            style={{
+              opacity: fadeAniNoche,
+            }}
+          />
+
+          <View className="absolute top-0 bottom-0 right-0 left-0 justify-center items-center">
+            <Image
+              source={favicon}
+              style={{ width: 150, height: 150, resizeMode: "contain" }}
+            />
+            <Text
+              className="pt-5 text-5xl text-salmon"
+              style={{
+                fontFamily: "Sacramento",
+                textShadowColor: "#ec4b43",
+                textShadowOffset: { width: 1, height: 1 },
+                textShadowRadius: 1,
+              }}
+            >
+              Hola, soy Saulo!
+            </Text>
+            <Text
+              className="text-white text-xl"
+              style={{
+                fontFamily: "MerriweatherItalic",
+                textShadowColor: "black",
+                textShadowOffset: { width: 1, height: 1 },
+                textShadowRadius: 1,
+              }}
+            >
+              Soy Desarrollador Web
+            </Text>
+          </View>
+        </>
+      )}
+    </Screen>
+  );
+}
