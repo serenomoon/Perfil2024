@@ -7,7 +7,7 @@ let heightFull = Dimensions.get("window").height;
 
 export function Screen({ children }) {
   return (
-    <View style={styles.container}>
+    <View style={(styles.container, { width: widthFull, height: heightFull })}>
       <ImageBackground
         source={webback}
         style={(styles.image, { width: widthFull, height: heightFull })}

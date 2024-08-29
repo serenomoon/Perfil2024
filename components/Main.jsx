@@ -103,7 +103,7 @@ export function Main() {
         <title>Saulo Fernandez - Peril</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
       </Head>
-      {!fontLoaded && widthFull < 0 && heightFull < 0 ? (
+      {!fontLoaded ? (
         <ActivityIndicator size="large" />
       ) : (
         <>
