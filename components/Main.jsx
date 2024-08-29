@@ -6,6 +6,7 @@ import {
   ImageBackground,
   Animated,
   ActivityIndicator,
+  Dimensions,
 } from "react-native";
 import { Screen } from "./Screen";
 import * as Font from "expo-font";
@@ -92,6 +93,9 @@ export function Main() {
 
   let AnimatedImage = Animated.createAnimatedComponent(ImageBackground);
 
+  let widthFull = Dimensions.get("window").width;
+  let heightFull = Dimensions.get("window").height;
+
   return (
     <Screen>
       {!fontLoaded ? (
@@ -106,6 +110,8 @@ export function Main() {
             alt="dia"
             style={{
               opacity: fadeAniDia,
+              width: widthFull,
+              height: heightFull,
             }}
           />
           <AnimatedImage
@@ -116,6 +122,8 @@ export function Main() {
             alt="tarde"
             style={{
               opacity: fadeAniTarde,
+              width: widthFull,
+              height: heightFull,
             }}
           />
           <AnimatedImage
@@ -126,6 +134,8 @@ export function Main() {
             alt="noche"
             style={{
               opacity: fadeAniNoche,
+              width: widthFull,
+              height: heightFull,
             }}
           />
 
