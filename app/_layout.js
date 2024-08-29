@@ -17,7 +17,7 @@ export default function Layout() {
           headerTitle: "",
           headerLeft: () => <Logo />,
           headerRight: () => (
-            <Link asChild href="/contact">
+            <Link asChild href="/contact" className="mr-2">
               <Pressable>
                 <ContactIcon />
               </Pressable>
