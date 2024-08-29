@@ -9,6 +9,7 @@ import {
   Easing,
   StyleSheet,
   Linking,
+  Dimensions,
 } from "react-native";
 import { Screen } from "./Screen";
 
@@ -111,6 +112,8 @@ export function AboutMain() {
     animate();
   }, [translateX, scaleX]);
 
+  let widthFull = Dimensions.get("window").width;
+
   return (
     <Screen>
       <ScrollView className="bg-white">
@@ -118,12 +121,17 @@ export function AboutMain() {
           <AnimatedImage
             source={abouttarde}
             className="p-5 absolute top-0 left-0 right-0"
-            style={{ resizeMode: "contain", height: 200 }}
+            style={{ resizeMode: "contain", height: 200, width: widthFull }}
           />
           <AnimatedImage
             source={aboutdia}
             className="p-5 absolute top-0 left-0 right-0"
-            style={{ resizeMode: "contain", opacity: fadeAniDia, height: 200 }}
+            style={{
+              resizeMode: "contain",
+              opacity: fadeAniDia,
+              height: 200,
+              width: widthFull,
+            }}
           />
           <AnimatedImage
             source={abouttarde}
@@ -132,6 +140,7 @@ export function AboutMain() {
               resizeMode: "contain",
               opacity: fadeAniTarde,
               height: 200,
+              width: widthFull,
             }}
           />
 
