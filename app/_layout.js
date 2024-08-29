@@ -4,7 +4,6 @@ import { Logo } from "../components/Logo";
 import { ContactIcon } from "../components/Icons";
 import { NativeWindStyleSheet } from "nativewind";
 
-
 NativeWindStyleSheet.setOutput({
   default: "native",
 });

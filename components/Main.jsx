@@ -14,6 +14,7 @@ import tarde from "./img/tarde.jpg";
 import noche from "./img/noche.jpg";
 import dia from "./img/dia.jpg";
 import favicon from "./img/favicon.png";
+import Head from "expo-router/head";
 
 const fetchFonts = () => {
   return Font.loadAsync({
@@ -98,6 +99,10 @@ export function Main() {
 
   return (
     <Screen>
+      <Head>
+        <title>Saulo Fernandez - Peril</title>
+        <meta name="description" content="Perfil de Saulo Fernández" />
+      </Head>
       {!fontLoaded ? (
         <ActivityIndicator size="large" />
       ) : (
