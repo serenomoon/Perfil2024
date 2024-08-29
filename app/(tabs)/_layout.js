@@ -6,7 +6,7 @@ import { useWindowDimensions, View } from "react-native";
 export default function TabsLayout() {
   const { height } = useWindowDimensions();
   return (
-    <View style={{ height: height - 57, display: "flex" }}>
+    <View style={{ height: height - 63, display: "flex" }}>
       <Tabs
         screenOptions={{
           headerShown: false,
