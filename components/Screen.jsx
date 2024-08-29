@@ -1,11 +1,17 @@
-import { View } from "react-native";
+import { Dimensions, View } from "react-native";
 import { ImageBackground, StyleSheet } from "react-native";
 import webback from "./img/webback.jpg";
+
+let widthFull = Dimensions.get("window").width;
+let heightFull = Dimensions.get("window").height;
 
 export function Screen({ children }) {
   return (
     <View style={styles.container}>
-      <ImageBackground source={webback} style={styles.image}>
+      <ImageBackground
+        source={webback}
+        style={(styles.image, { width: widthFull, height: heightFull })}
+      >
         {children}
       </ImageBackground>
     </View>

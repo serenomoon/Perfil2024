@@ -24,78 +24,78 @@ const fetchFonts = () => {
 };
 
 export function Main() {
-  const [fontLoaded, setFontLoaded] = useState(false);
+  // const [fontLoaded, setFontLoaded] = useState(false);
 
-  useEffect(() => {
-    async function loadFonts() {
-      await fetchFonts();
-      setFontLoaded(true);
-    }
-    loadFonts();
-  }, []);
+  // useEffect(() => {
+  //   async function loadFonts() {
+  //     await fetchFonts();
+  //     setFontLoaded(true);
+  //   }
+  //   loadFonts();
+  // }, []);
 
-  const fadeAniDia = useRef(new Animated.Value(1)).current;
-  const fadeAniTarde = useRef(new Animated.Value(0)).current;
-  const fadeAniNoche = useRef(new Animated.Value(0)).current;
+  // const fadeAniDia = useRef(new Animated.Value(1)).current;
+  // const fadeAniTarde = useRef(new Animated.Value(0)).current;
+  // const fadeAniNoche = useRef(new Animated.Value(0)).current;
 
   const duration = 4000; // Duración de la animación de cada imagen (en milisegundos)
   const visibleDuration = 4000; // Tiempo que cada imagen se mantiene visible antes de desvanecerse
 
-  useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        // Día se desvanece y Tarde aparece
-        Animated.parallel([
-          Animated.timing(fadeAniDia, {
-            toValue: 0,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-          Animated.timing(fadeAniTarde, {
-            toValue: 1,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.delay(visibleDuration),
+  // useEffect(() => {
+  //   Animated.loop(
+  //     Animated.sequence([
+  // Día se desvanece y Tarde aparece
+  // Animated.parallel([
+  //   Animated.timing(fadeAniDia, {
+  //     toValue: 0,
+  //     duration: duration,
+  //     useNativeDriver: true,
+  //   }),
+  //   Animated.timing(fadeAniTarde, {
+  //     toValue: 1,
+  //     duration: duration,
+  //     useNativeDriver: true,
+  //   }),
+  // ]),
+  // Animated.delay(visibleDuration),
 
-        // Tarde se desvanece y Noche aparece
-        Animated.parallel([
-          Animated.timing(fadeAniTarde, {
-            toValue: 0,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-          Animated.timing(fadeAniNoche, {
-            toValue: 1,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.delay(visibleDuration),
+  // Tarde se desvanece y Noche aparece
+  // Animated.parallel([
+  //   Animated.timing(fadeAniTarde, {
+  //     toValue: 0,
+  //     duration: duration,
+  //     useNativeDriver: true,
+  //   }),
+  //   Animated.timing(fadeAniNoche, {
+  //     toValue: 1,
+  //     duration: duration,
+  //     useNativeDriver: true,
+  //   }),
+  // ]),
+  // Animated.delay(visibleDuration),
 
-        // Noche se desvanece y Día aparece
-        Animated.parallel([
-          Animated.timing(fadeAniNoche, {
-            toValue: 0,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-          Animated.timing(fadeAniDia, {
-            toValue: 1,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.delay(visibleDuration),
-      ]),
-    ).start();
-  }, [fadeAniDia, fadeAniTarde, fadeAniNoche]);
+  // Noche se desvanece y Día aparece
+  //       Animated.parallel([
+  //         Animated.timing(fadeAniNoche, {
+  //           toValue: 0,
+  //           duration: duration,
+  //           useNativeDriver: true,
+  //         }),
+  //         Animated.timing(fadeAniDia, {
+  //           toValue: 1,
+  //           duration: duration,
+  //           useNativeDriver: true,
+  //         }),
+  //       ]),
+  //       Animated.delay(visibleDuration),
+  //     ]),
+  //   ).start();
+  // }, [fadeAniDia, fadeAniTarde, fadeAniNoche]);
 
-  let AnimatedImage = Animated.createAnimatedComponent(ImageBackground);
+  // let AnimatedImage = Animated.createAnimatedComponent(ImageBackground);
 
-  let widthFull = Dimensions.get("window").width;
-  let heightFull = Dimensions.get("window").height;
+  // let widthFull = Dimensions.get("window").width;
+  // let heightFull = Dimensions.get("window").height;
 
   return (
     <Screen>
@@ -103,10 +103,20 @@ export function Main() {
         <title>Saulo Fernandez - Peril</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
       </Head>
-      {!fontLoaded ? (
+      {/* {!fontLoaded ? (
         <ActivityIndicator size="large" />
-      ) : (
-        <>
+      ) : ( */}
+      <>
+        {/* <Image
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={dia}
+            alt="dia"
+            style={{
+              width: widthFull,
+              height: heightFull,
+            }}
+          />
           <AnimatedImage
             id="dia"
             className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
@@ -142,38 +152,38 @@ export function Main() {
               width: widthFull,
               height: heightFull,
             }}
-          />
+          /> */}
 
-          <View className="absolute top-0 bottom-0 right-0 left-0 justify-center items-center">
-            <Image
-              source={favicon}
-              style={{ width: 150, height: 150, resizeMode: "contain" }}
-            />
-            <Text
-              className="pt-5 text-5xl text-salmon"
-              style={{
-                fontFamily: "Sacramento",
-                textShadowColor: "#ec4b43",
-                textShadowOffset: { width: 1, height: 1 },
-                textShadowRadius: 1,
-              }}
-            >
-              Hola, soy Saulo!
-            </Text>
-            <Text
-              className="text-white text-xl"
-              style={{
-                fontFamily: "MerriweatherItalic",
-                textShadowColor: "black",
-                textShadowOffset: { width: 1, height: 1 },
-                textShadowRadius: 1,
-              }}
-            >
-              Soy Desarrollador Web
-            </Text>
-          </View>
-        </>
-      )}
+        <View className="absolute top-0 bottom-0 right-0 left-0 justify-center items-center">
+          <Image
+            source={favicon}
+            style={{ width: 150, height: 150, resizeMode: "contain" }}
+          />
+          <Text
+            className="pt-5 text-5xl text-salmon"
+            style={{
+              // fontFamily: "Sacramento",
+              textShadowColor: "#ec4b43",
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 1,
+            }}
+          >
+            Hola, soy Saulo!
+          </Text>
+          <Text
+            className="text-white text-xl"
+            style={{
+              // fontFamily: "MerriweatherItalic",
+              textShadowColor: "black",
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 1,
+            }}
+          >
+            Soy Desarrollador Web
+          </Text>
+        </View>
+      </>
+      {/* )} */}
     </Screen>
   );
 }
