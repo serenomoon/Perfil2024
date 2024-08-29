@@ -221,7 +221,7 @@ export function AboutMain() {
               ]}
             >
               <Link
-                className="justify-center items-center p-0 m-0 h-40"
+                className="justify-center items-center flex p-0 m-0 h-40"
                 href="https://drive.google.com/file/d/1213M4XrcmpvVOmyzF03yxlh5Wed4FFss/view?usp=drive_link"
               >
                 <Image source={kiki} style={styles.image} />
