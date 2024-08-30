@@ -12,7 +12,7 @@ import * as Font from "expo-font";
 
 import contactback from "./img/contactback.jpg";
 import webback from "./img/webback.jpg";
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon } from "./Icons";
 import { Link } from "expo-router";
 
@@ -27,11 +27,13 @@ export function ContactMain() {
   const [fontLoaded, setFontLoaded] = useState(false);
 
   useEffect(() => {
-    async function loadFonts() {
-      await fetchFonts();
-      setFontLoaded(true);
-    }
-    loadFonts();
+    startTransition(() => {
+      async function loadFonts() {
+        await fetchFonts();
+        setFontLoaded(true);
+      }
+      loadFonts();
+    });
   }, []);
 
   let widthFull = Dimensions.get("window").width;
