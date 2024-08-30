@@ -6,7 +6,7 @@ export const Logo = (props) => (
     <Image
       source={favicon}
       {...props}
-      style={{ width: 50, height: 50, resizeMode: "contain" }}
+      style={{ width: 40, height: 40, resizeMode: "contain" }}
     />
     <Text className="text-white text-xl font-bold">Saulo Fernández</Text>
   </View>
