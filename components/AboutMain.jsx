@@ -3,12 +3,10 @@ import {
   Text,
   Image,
   ScrollView,
-  Pressable,
   ImageBackground,
   Animated,
   Easing,
   StyleSheet,
-  Linking,
   Dimensions,
 } from "react-native";
 import { Screen } from "./Screen";
@@ -30,7 +28,7 @@ import { Link } from "expo-router";
 export function AboutMain() {
   const fadeAniDia = useRef(new Animated.Value(1)).current;
   const fadeAniTarde = useRef(new Animated.Value(0)).current;
-
+  let widthFull = Dimensions.get("window").width;
   const duration = 6000; // Duración de la animación de cada imagen (en milisegundos)
   const visibleDuration = 6000; // Tiempo que cada imagen se mantiene visible antes de desvanecerse
 
@@ -74,7 +72,7 @@ export function AboutMain() {
 
   // ANIMACION KIKI
 
-  const translateX = useRef(new Animated.Value(-350)).current;
+  const translateX = useRef(new Animated.Value(widthFull)).current;
   const scaleX = useRef(new Animated.Value(-1)).current;
 
   useEffect(() => {
@@ -82,7 +80,7 @@ export function AboutMain() {
       Animated.sequence([
         // Movimiento hacia la derecha
         Animated.timing(translateX, {
-          toValue: 350,
+          toValue: widthFull,
           duration: 4000,
           useNativeDriver: true,
           easing: Easing.linear,
@@ -95,7 +93,7 @@ export function AboutMain() {
         }),
         // Movimiento hacia la izquierda
         Animated.timing(translateX, {
-          toValue: -350,
+          toValue: -widthFull,
           duration: 4000,
           useNativeDriver: true,
           easing: Easing.linear,
@@ -111,8 +109,6 @@ export function AboutMain() {
 
     animate();
   }, [translateX, scaleX]);
-
-  let widthFull = Dimensions.get("window").width;
 
   return (
     <Screen>
@@ -212,14 +208,17 @@ export function AboutMain() {
           />
         </View> */}
 
-        <View className="border-salmon border-t-4 mt-5 bg-salmon">
+        <View
+          className="border-salmon border-t-4 mt-5 bg-salmon"
+          style={{ width: widthFull }}
+        >
           <Text className="text-lg text-mostaza pt-2 text-center border-salmon border-b-2 pb-2">
             Kiki tiene mi CV, atrapala!
           </Text>
 
           <ImageBackground
             source={sky}
-            style={styles.background}
+            style={(styles.background, { width: widthFull })}
             className="h-40 items-center justify-center"
           >
             <Animated.View

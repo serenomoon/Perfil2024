@@ -8,7 +8,6 @@ import {
   Dimensions,
   Animated,
   Easing,
-  Pressable,
   FlatList,
 } from "react-native";
 import { Screen } from "./Screen";
@@ -26,8 +25,6 @@ import { Card } from "./Card";
 import { useEffect, useRef, useState } from "react";
 import { Defs, LinearGradient, Rect, Stop, Svg } from "react-native-svg";
 import profileApi from "../api/profileApi";
-import { convertEventsToDateEvents } from "../helpers/convertEventsToDateEvents";
-import { Link } from "expo-router";
 import { AnimatedJobCard } from "./JobCards";
 
 const fetchFonts = () => {
@@ -51,18 +48,19 @@ export function JobsMain() {
 
   const FROM_COLOR = "#07061c";
   const TO_COLOR = "#5babf2";
+  const FROM_COLOR2 = "#f8615a";
+  const TO_COLOR2 = "#FFFFFF";
 
   let widthFull = Dimensions.get("window").width;
 
   // ANIMACION NUBE
   const translateX = useRef(new Animated.Value(0)).current;
-  const imageWidth = 450;
 
   useEffect(() => {
     const animate = () => {
       translateX.setValue(0); // Inicia en el valor original
       Animated.timing(translateX, {
-        toValue: -imageWidth,
+        toValue: -widthFull,
         duration: 25000,
         useNativeDriver: true,
         easing: Easing.linear,
@@ -99,7 +97,7 @@ export function JobsMain() {
               <Image
                 source={worksback}
                 className="justify-center items-center "
-                style={{ height: 200, resizeMode: "center" }}
+                style={{ width: widthFull, height: (widthFull/1000)*541, resizeMode: "contain" }}
               />
             </View>
             <Text
@@ -186,30 +184,43 @@ export function JobsMain() {
                 />
               </View>
 
-              <View className="relative justify-end">
+              <View
+                className="relative justify-center items-center"
+                style={{ width: widthFull, height: (widthFull / 2441) * 1105 }}
+              >
                 <Animated.View
-                  className="absolute top-5"
+                  className="absolute top-0 bottom-0 left-0 right-0 justify-center"
                   style={{
                     flexDirection: "row",
                     transform: [{ translateX }],
+                    width: widthFull,
+                    height: (widthFull / 2441) * 1105,
                   }}
                 >
                   <Image
                     source={bigcloud}
-                    style={{ width: imageWidth, height: 165 }}
+                    style={{
+                      width: widthFull,
+                      height: (widthFull / 5376) * 2084,
+                      resizeMode: "contain",
+                    }}
                   />
                   <Image
                     source={bigcloud}
-                    style={{ width: imageWidth, height: 165 }}
+                    style={{
+                      width: widthFull,
+                      height: (widthFull / 5376) * 2084,
+                      resizeMode: "contain",
+                    }}
                   />
                 </Animated.View>
                 <Image
                   source={wind}
-                  className="mt-10 -mb-3"
+                  className="justify-center"
                   style={{
-                    width: { widthFull },
+                    width: widthFull,
+                    height: (widthFull / 2441) * 1105,
                     resizeMode: "contain",
-                    height: 191,
                   }}
                 />
               </View>
@@ -254,12 +265,12 @@ export function JobsMain() {
                 style={StyleSheet.absoluteFillObject}
               >
                 <Defs>
-                  <LinearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <Stop offset="0" stopColor="#f8615a" />
-                    <Stop offset="1" stopColor="white" />
+                  <LinearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <Stop offset="0" stopColor={FROM_COLOR2} />
+                    <Stop offset="1" stopColor={TO_COLOR2} />
                   </LinearGradient>
                 </Defs>
-                <Rect width="100%" height="100%" fill="url(#grad)" />
+                <Rect width="100%" height="100%" fill="url(#grad2)" />
               </Svg>
 
               <Text className="ml-1 bg-white basis-1/5 text-center border border-salmon rounded-xl p-1 items-center text-xs">
