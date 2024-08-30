@@ -54,13 +54,14 @@ export function JobsMain() {
   let widthFull = Dimensions.get("window").width;
 
   // ANIMACION NUBE
-  const translateX = useRef(new Animated.Value(0)).current;
+  const translateX = useRef(new Animated.Value(0)).current; // Inicia en la posición original
+  const imageWidth = widthFull;
 
   useEffect(() => {
     const animate = () => {
-      translateX.setValue(0); // Inicia en el valor original
+      translateX.setValue(0); // Inicia en la posición original
       Animated.timing(translateX, {
-        toValue: -widthFull,
+        toValue: -imageWidth, // Mueve las nubes hacia la izquierda
         duration: 25000,
         useNativeDriver: true,
         easing: Easing.linear,
@@ -97,7 +98,11 @@ export function JobsMain() {
               <Image
                 source={worksback}
                 className="justify-center items-center "
-                style={{ width: widthFull, height: (widthFull/1000)*541, resizeMode: "contain" }}
+                style={{
+                  width: widthFull,
+                  height: (widthFull / 1000) * 541,
+                  resizeMode: "contain",
+                }}
               />
             </View>
             <Text
@@ -185,18 +190,24 @@ export function JobsMain() {
               </View>
 
               <View
-                className="relative justify-center items-center"
+                className="relative justify-end"
                 style={{ width: widthFull, height: (widthFull / 2441) * 1105 }}
               >
                 <Animated.View
-                  className="absolute top-0 bottom-0 left-0 right-0 justify-center"
+                  className="absolute top-0 justify-center"
                   style={{
                     flexDirection: "row",
                     transform: [{ translateX }],
-                    width: widthFull,
-                    height: (widthFull / 2441) * 1105,
                   }}
                 >
+                  <Image
+                    source={bigcloud}
+                    style={{
+                      width: widthFull,
+                      height: (widthFull / 5376) * 2084,
+                      resizeMode: "contain",
+                    }}
+                  />
                   <Image
                     source={bigcloud}
                     style={{
