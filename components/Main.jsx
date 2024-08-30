@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -27,13 +27,11 @@ export function Main() {
   const [fontLoaded, setFontLoaded] = useState(false);
 
   useEffect(() => {
-    startTransition(() => {
-      async function loadFonts() {
-        await fetchFonts();
-        setFontLoaded(true);
-      }
-      loadFonts();
-    });
+    async function loadFonts() {
+      await fetchFonts();
+      setFontLoaded(true);
+    }
+    loadFonts();
   }, []);
 
   const fadeAniDia = useRef(new Animated.Value(1)).current;
@@ -44,56 +42,54 @@ export function Main() {
   const visibleDuration = 4000; // Tiempo que cada imagen se mantiene visible antes de desvanecerse
 
   useEffect(() => {
-    startTransition(() => {
-      Animated.loop(
-        Animated.sequence([
-          // Día se desvanece y Tarde aparece
-          Animated.parallel([
-            Animated.timing(fadeAniDia, {
-              toValue: 0,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-            Animated.timing(fadeAniTarde, {
-              toValue: 1,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-          ]),
-          Animated.delay(visibleDuration),
-
-          // Tarde se desvanece y Noche aparece
-          Animated.parallel([
-            Animated.timing(fadeAniTarde, {
-              toValue: 0,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-            Animated.timing(fadeAniNoche, {
-              toValue: 1,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-          ]),
-          Animated.delay(visibleDuration),
-
-          // Noche se desvanece y Día aparece
-          Animated.parallel([
-            Animated.timing(fadeAniNoche, {
-              toValue: 0,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-            Animated.timing(fadeAniDia, {
-              toValue: 1,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-          ]),
-          Animated.delay(visibleDuration),
+    Animated.loop(
+      Animated.sequence([
+        // Día se desvanece y Tarde aparece
+        Animated.parallel([
+          Animated.timing(fadeAniDia, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniTarde, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
         ]),
-      ).start();
-    });
+        Animated.delay(visibleDuration),
+
+        // Tarde se desvanece y Noche aparece
+        Animated.parallel([
+          Animated.timing(fadeAniTarde, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniNoche, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+        ]),
+        Animated.delay(visibleDuration),
+
+        // Noche se desvanece y Día aparece
+        Animated.parallel([
+          Animated.timing(fadeAniNoche, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniDia, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+        ]),
+        Animated.delay(visibleDuration),
+      ]),
+    ).start();
   }, [fadeAniDia, fadeAniTarde, fadeAniNoche]);
 
   let AnimatedImage = Animated.createAnimatedComponent(ImageBackground);

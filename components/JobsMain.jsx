@@ -22,7 +22,7 @@ import ofcorse from "./img/ofcorse.png";
 import wind from "./img/workviewback.png";
 import bigcloud from "./img/bigcloud.png";
 import { Card } from "./Card";
-import { startTransition, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Defs, LinearGradient, Rect, Stop, Svg } from "react-native-svg";
 import profileApi from "../api/profileApi";
 import { AnimatedJobCard } from "./JobCards";
@@ -58,19 +58,17 @@ export function JobsMain() {
   const imageWidth = widthFull;
 
   useEffect(() => {
-    startTransition(() => {
-      const animate = () => {
-        translateX.setValue(0); // Inicia en la posición original
-        Animated.timing(translateX, {
-          toValue: -imageWidth, // Mueve las nubes hacia la izquierda
-          duration: 25000,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }).start(() => animate()); // Reinicia el ciclo
-      };
+    const animate = () => {
+      translateX.setValue(0); // Inicia en la posición original
+      Animated.timing(translateX, {
+        toValue: -imageWidth, // Mueve las nubes hacia la izquierda
+        duration: 25000,
+        useNativeDriver: true,
+        easing: Easing.linear,
+      }).start(() => animate()); // Reinicia el ciclo
+    };
 
-      animate();
-    });
+    animate();
   }, [translateX]);
   // ANIMACION NUBE
 
@@ -86,9 +84,7 @@ export function JobsMain() {
   };
 
   useEffect(() => {
-    startTransition(() => {
-      startLoadingWorks();
-    });
+    startLoadingWorks();
   }, []);
 
   return (

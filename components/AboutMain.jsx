@@ -22,7 +22,7 @@ import abouttarde from "./img/abouttarde.jpg";
 import kiki from "./img/kiki.webp";
 
 import { Card } from "./Card";
-import { startTransition, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "expo-router";
 
 export function AboutMain() {
@@ -33,41 +33,39 @@ export function AboutMain() {
   const visibleDuration = 6000; // Tiempo que cada imagen se mantiene visible antes de desvanecerse
 
   useEffect(() => {
-    startTransition(() => {
-      Animated.loop(
-        Animated.sequence([
-          // Día se desvanece y Tarde aparece
-          Animated.parallel([
-            Animated.timing(fadeAniDia, {
-              toValue: 0,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-            Animated.timing(fadeAniTarde, {
-              toValue: 1,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-          ]),
-          Animated.delay(visibleDuration),
-
-          // Noche se desvanece y Día aparece
-          Animated.parallel([
-            Animated.timing(fadeAniTarde, {
-              toValue: 0,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-            Animated.timing(fadeAniDia, {
-              toValue: 1,
-              duration: duration,
-              useNativeDriver: true,
-            }),
-          ]),
-          Animated.delay(visibleDuration),
+    Animated.loop(
+      Animated.sequence([
+        // Día se desvanece y Tarde aparece
+        Animated.parallel([
+          Animated.timing(fadeAniDia, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniTarde, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
         ]),
-      ).start();
-    });
+        Animated.delay(visibleDuration),
+
+        // Noche se desvanece y Día aparece
+        Animated.parallel([
+          Animated.timing(fadeAniTarde, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(fadeAniDia, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+        ]),
+        Animated.delay(visibleDuration),
+      ]),
+    ).start();
   }, [fadeAniDia, fadeAniTarde]);
 
   let AnimatedImage = Animated.createAnimatedComponent(ImageBackground);
@@ -78,40 +76,38 @@ export function AboutMain() {
   const scaleX = useRef(new Animated.Value(-1)).current;
 
   useEffect(() => {
-    startTransition(() => {
-      const animate = () => {
-        Animated.sequence([
-          // Movimiento hacia la derecha
-          Animated.timing(translateX, {
-            toValue: widthFull,
-            duration: 4000,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }),
-          // Volteo a la izquierda
-          Animated.timing(scaleX, {
-            toValue: 1,
-            duration: 100, // Pequeño retardo para evitar desincronización
-            useNativeDriver: true,
-          }),
-          // Movimiento hacia la izquierda
-          Animated.timing(translateX, {
-            toValue: -widthFull,
-            duration: 4000,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }),
-          // Volteo a la derecha
-          Animated.timing(scaleX, {
-            toValue: -1,
-            duration: 100, // Pequeño retardo para evitar desincronización
-            useNativeDriver: true,
-          }),
-        ]).start(() => animate());
-      };
+    const animate = () => {
+      Animated.sequence([
+        // Movimiento hacia la derecha
+        Animated.timing(translateX, {
+          toValue: widthFull,
+          duration: 4000,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }),
+        // Volteo a la izquierda
+        Animated.timing(scaleX, {
+          toValue: 1,
+          duration: 100, // Pequeño retardo para evitar desincronización
+          useNativeDriver: true,
+        }),
+        // Movimiento hacia la izquierda
+        Animated.timing(translateX, {
+          toValue: -widthFull,
+          duration: 4000,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }),
+        // Volteo a la derecha
+        Animated.timing(scaleX, {
+          toValue: -1,
+          duration: 100, // Pequeño retardo para evitar desincronización
+          useNativeDriver: true,
+        }),
+      ]).start(() => animate());
+    };
 
-      animate();
-    });
+    animate();
   }, [translateX, scaleX]);
 
   return (
