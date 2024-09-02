@@ -1,7 +1,13 @@
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Dimensions } from "react-native";
 
 export function Screen({ children }) {
-  return <View style={styles.container}>{children}</View>;
+  let widthFull = Dimensions.get("window").width;
+  let heightFull = Dimensions.get("window").height;
+  return (
+    <View style={(styles.container, { height: heightFull, width: widthFull })}>
+      {children}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
