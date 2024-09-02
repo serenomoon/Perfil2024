@@ -106,7 +106,10 @@ export function Main() {
       {!fontLoaded ? (
         <ActivityIndicator size="large" />
       ) : (
-        <>
+        <View
+          className="relative"
+          style={{ width: widthFull, height: heightFull }}
+        >
           <Image
             className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
             resizeMode="cover"
@@ -182,7 +185,7 @@ export function Main() {
               Soy Desarrollador Web
             </Text>
           </View>
-        </>
+        </View>
       )}
     </Screen>
   );
