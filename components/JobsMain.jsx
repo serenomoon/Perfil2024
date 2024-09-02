@@ -249,7 +249,7 @@ export function JobsMain() {
               >
                 Mis Trabajos
               </Text>
-              <Text className="text-white p-2">
+              <Text className="text-white p-2 text-center">
                 Mirá algo de mi trabajo, también podés enviarme un mensaje, o
                 algo... como dinero.
               </Text>
