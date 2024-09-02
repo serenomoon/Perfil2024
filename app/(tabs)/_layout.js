@@ -20,6 +20,7 @@ export default function TabsLayout() {
           name="index"
           options={{
             title: "Home",
+            unmountOnBlur: true,
             tabBarIcon: ({ color }) => <HomeIcon color={color} />,
           }}
         />
