@@ -11,7 +11,7 @@ export default function TabsLayout() {
       {!height ? (
         <ActivityIndicator size="large" color="#f8615a" />
       ) : (
-        <View style={{ height: height - 63, display: "flex" }}>
+        <View style={{ height: 1200 - 63, display: "flex" }}>
           <Tabs
             screenOptions={{
               headerShown: false,
