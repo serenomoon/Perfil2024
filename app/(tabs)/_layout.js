@@ -47,7 +47,5 @@ const styles = StyleSheet.create({
   background: {
     display: "flex",
     height: "calc(100vh - 63px)",
-    justifyContent: "center",
-    alignItems: "center",
   },
 });
