@@ -98,7 +98,12 @@ export function Main() {
   let heightFull = Dimensions.get("window").height;
 
   return (
-    <Screen>
+    <Screen
+      props={{
+        height: heightFull,
+        width: widthFull,
+      }}
+    >
       <Head>
         <title>Saulo Fernandez - Peril</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
@@ -107,8 +112,8 @@ export function Main() {
         <ActivityIndicator size="large" />
       ) : (
         <View
-          className="relative flex-1 justify-center items-center"
-          style={{ width: widthFull, height: heightFull }}
+          className="justify-center"
+          style={{ height: heightFull, width: widthFull }}
         >
           <Image
             className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
@@ -157,7 +162,7 @@ export function Main() {
             }}
           />
 
-          <View className="absolute top-0 bottom-0 right-0 left-0 justify-center items-center">
+          <View className="items-center text-center">
             <Image
               source={favicon}
               style={{ width: 150, height: 150, resizeMode: "contain" }}
