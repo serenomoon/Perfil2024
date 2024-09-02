@@ -1,7 +1,7 @@
 import { View, StyleSheet } from "react-native";
 
-export function Screen({ children, props }) {
-  return <View style={(styles.container, { props })}>{children}</View>;
+export function Screen({ children }) {
+  return <View style={styles.container}>{children}</View>;
 }
 
 const styles = StyleSheet.create({

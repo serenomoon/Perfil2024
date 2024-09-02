@@ -98,14 +98,9 @@ export function Main() {
   let heightFull = Dimensions.get("window").height;
 
   return (
-    <Screen
-      props={{
-        height: heightFull,
-        width: widthFull,
-      }}
-    >
+    <Screen>
       <Head>
-        <title>Saulo Fernandez - Peril</title>
+        <title>Saulo Fernandez - PerFil</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
       </Head>
       {!fontLoaded ? (
