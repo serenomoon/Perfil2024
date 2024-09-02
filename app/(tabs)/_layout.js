@@ -46,6 +46,6 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   background: {
     display: "flex",
-    height: "calc(100vh - 63px)",
+    height: "calc(100vh - 100px)",
   },
 });
