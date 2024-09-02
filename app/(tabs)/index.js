@@ -1,5 +1,5 @@
 import { Main } from "../../components/Main";
-import "../../styles/globals.css";
+import "../../components/styles/index.css";
 
 export default function Index() {
   return <Main />;
