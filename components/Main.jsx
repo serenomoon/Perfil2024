@@ -103,10 +103,13 @@ export function Main() {
         <title>Saulo Fernandez - PerFil</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
       </Head>
-      {!fontLoaded ? (
+      {!fontLoaded || !heightFull ? (
         <ActivityIndicator size="large" color="#f8615a" />
       ) : (
-        <View className="justify-center" style={{ height: 1200, width: 600 }}>
+        <View
+          className="justify-center"
+          style={{ height: heightFull, width: widthFull }}
+        >
           <Image
             className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
             resizeMode="cover"
