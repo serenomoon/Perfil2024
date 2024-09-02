@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router";
 
 import { AboutIcon, HomeIcon, WorkIcon } from "../../components/Icons";
-import { Dimensions, View } from "react-native";
+import { ActivityIndicator, Dimensions, View } from "react-native";
 
 export default function TabsLayout() {
   // let widthFull = Dimensions.get("window").width;
