@@ -3,9 +3,9 @@ import { AboutIcon, HomeIcon, WorkIcon } from "../../components/Icons";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 
 export default function TabsLayout() {
-  const { height } = useWindowDimensions();
+  // const { height } = useWindowDimensions();
   return (
-    <View id="bestview" style={styles.heighttotal(height)} title="height">
+    <View id="bestview" style={styles.background}>
       <Tabs
         screenOptions={{
           headerShown: false,
@@ -44,8 +44,8 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
-  heighttotal: (heightFull) => ({
-    height: heightFull,
+  background: {
     display: "flex",
-  }),
+    height: "100vh",
+  },
 });
