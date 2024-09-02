@@ -154,7 +154,10 @@ export function Main() {
             }}
           />
 
-          <View className="items-center text-center justify-center">
+          <View
+            className="items-center text-center justify-center"
+            style={{ height: heightFull }}
+          >
             <Image
               source={favicon}
               style={{ width: 150, height: 150, resizeMode: "contain" }}
