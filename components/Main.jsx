@@ -98,100 +98,92 @@ export function Main() {
   let heightFull = Dimensions.get("window").height;
 
   return (
-    <>
+    <Screen>
       <Head>
-        <title>Saulo Fernandez - Perfil</title>
+        <title>Saulo Fernandez - PerFil</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
       </Head>
-      <View
-        className="justify-center"
-        style={{ height: heightFull, width: widthFull }}
-      >
-        {!fontLoaded ? (
-          <ActivityIndicator size="large" color="#f8615a" />
-        ) : (
-          <View
-            className="justify-center"
-            style={{ height: heightFull, width: widthFull }}
-          >
-            <Image
-              className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
-              resizeMode="cover"
-              source={dia}
-              alt="dia"
-              style={{
-                width: widthFull,
-                height: heightFull,
-              }}
-            />
-            <AnimatedImage
-              id="dia"
-              className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
-              resizeMode="cover"
-              source={dia}
-              alt="dia"
-              style={{
-                opacity: fadeAniDia,
-                width: widthFull,
-                height: heightFull,
-              }}
-            />
-            <AnimatedImage
-              id="tarde"
-              className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
-              resizeMode="cover"
-              source={tarde}
-              alt="tarde"
-              style={{
-                opacity: fadeAniTarde,
-                width: widthFull,
-                height: heightFull,
-              }}
-            />
-            <AnimatedImage
-              id="noche"
-              className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
-              resizeMode="cover"
-              source={noche}
-              alt="noche"
-              style={{
-                opacity: fadeAniNoche,
-                width: widthFull,
-                height: heightFull,
-              }}
-            />
+      {!fontLoaded || !heightFull ? (
+        <ActivityIndicator size="large" color="#f8615a" />
+      ) : (
+        <>
+          <Image
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={dia}
+            alt="dia"
+            style={{
+              width: widthFull,
+              height: heightFull,
+            }}
+          />
+          <AnimatedImage
+            id="dia"
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={dia}
+            alt="dia"
+            style={{
+              opacity: fadeAniDia,
+              width: widthFull,
+              height: heightFull,
+            }}
+          />
+          <AnimatedImage
+            id="tarde"
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={tarde}
+            alt="tarde"
+            style={{
+              opacity: fadeAniTarde,
+              width: widthFull,
+              height: heightFull,
+            }}
+          />
+          <AnimatedImage
+            id="noche"
+            className="flex-1 justify-center items-center absolute top-0 bottom-0 right-0 left-0"
+            resizeMode="cover"
+            source={noche}
+            alt="noche"
+            style={{
+              opacity: fadeAniNoche,
+              width: widthFull,
+              height: heightFull,
+            }}
+          />
 
-            <View className="items-center text-center">
-              <Image
-                source={favicon}
-                style={{ width: 150, height: 150, resizeMode: "contain" }}
-              />
-              <Text
-                className="pt-5 text-5xl text-salmon"
-                style={{
-                  fontFamily: "Sacramento",
-                  textShadowColor: "#ec4b43",
-                  textShadowOffset: { width: 1, height: 1 },
-                  textShadowRadius: 1,
-                }}
-              >
-                Hola, soy Saulo!
-              </Text>
-              <Text
-                className="text-white text-xl"
-                style={{
-                  fontFamily: "MerriweatherItalic",
-                  textShadowColor: "black",
-                  textShadowOffset: { width: 1, height: 1 },
-                  textShadowRadius: 1,
-                }}
-              >
-                Soy Desarrollador Web
-              </Text>
-            </View>
+          <View className="items-center text-center">
+            <Image
+              source={favicon}
+              style={{ width: 150, height: 150, resizeMode: "contain" }}
+            />
+            <Text
+              className="pt-5 text-5xl text-salmon"
+              style={{
+                fontFamily: "Sacramento",
+                textShadowColor: "#ec4b43",
+                textShadowOffset: { width: 1, height: 1 },
+                textShadowRadius: 1,
+              }}
+            >
+              Hola, soy Saulo!
+            </Text>
+            <Text
+              className="text-white text-xl"
+              style={{
+                fontFamily: "MerriweatherItalic",
+                textShadowColor: "black",
+                textShadowOffset: { width: 1, height: 1 },
+                textShadowRadius: 1,
+              }}
+            >
+              Soy Desarrollador Web
+            </Text>
           </View>
-        )}
-      </View>
-    </>
+        </>
+      )}
+    </Screen>
   );
 }
