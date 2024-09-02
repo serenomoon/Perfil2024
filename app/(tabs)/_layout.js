@@ -1,12 +1,15 @@
 import { Tabs } from "expo-router";
 
 import { AboutIcon, HomeIcon, WorkIcon } from "../../components/Icons";
-import { useWindowDimensions, View } from "react-native";
+import { Dimensions, View } from "react-native";
 
 export default function TabsLayout() {
-  const { height } = useWindowDimensions();
+  let widthFull = Dimensions.get("window").width;
+  let heightFull = Dimensions.get("window").height;
   return (
-    <View style={{ height: height - 63, display: "flex" }}>
+    <View
+      style={{ height: heightFull - 63, width: widthFull, display: "flex" }}
+    >
       <Tabs
         screenOptions={{
           headerShown: false,
@@ -20,7 +23,6 @@ export default function TabsLayout() {
           name="index"
           options={{
             title: "Home",
-            unmountOnBlur: true,
             tabBarIcon: ({ color }) => <HomeIcon color={color} />,
           }}
         />
