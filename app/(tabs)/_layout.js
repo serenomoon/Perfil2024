@@ -2,16 +2,23 @@ import { Tabs } from "expo-router";
 
 import { AboutIcon, HomeIcon, WorkIcon } from "../../components/Icons";
 import { ActivityIndicator, Dimensions, View } from "react-native";
+import { useEffect, useState } from "react";
 
 export default function TabsLayout() {
   // let widthFull = Dimensions.get("window").width;
-  let heightFull = Dimensions.get("window").height;
+  const [height, setHeight] = useState(null);
+
+  useEffect(() => {
+    let heightFull = Dimensions.get("window").height;
+    setHeight(heightFull);
+  }, []);
+
   return (
     <>
-      {!heightFull ? (
-        <ActivityIndicator size="large" />
+      {!height ? (
+        <ActivityIndicator size="large" color="#f8615a" />
       ) : (
-        <View style={{ height: heightFull - 63, display: "flex" }}>
+        <View style={{ height: height - 63, display: "flex" }}>
           <Tabs
             screenOptions={{
               headerShown: false,

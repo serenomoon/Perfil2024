@@ -90,7 +90,7 @@ export function JobsMain() {
   return (
     <Screen>
       {!fontLoaded && apiLoaded === "" ? (
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color="#f8615a" />
       ) : (
         <ScrollView style={{ backgroundColor: "#07061c" }}>
           <View className="justify-center items-center">
@@ -254,7 +254,7 @@ export function JobsMain() {
                 algo... como dinero.
               </Text>
               {apiLoaded.length === 0 ? (
-                <ActivityIndicator color={"#fff"} size={"large"} />
+                <ActivityIndicator color="#fff" size={"large"} />
               ) : (
                 <FlatList
                   data={apiLoaded}
