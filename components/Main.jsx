@@ -107,7 +107,7 @@ export function Main() {
         <ActivityIndicator size="large" />
       ) : (
         <View
-          className="relative"
+          className="relative flex-1 justify-center items-center"
           style={{ width: widthFull, height: heightFull }}
         >
           <Image
