@@ -100,7 +100,7 @@ export function Main() {
   return (
     <Screen>
       <Head>
-        <title>Saulo Fernandez - PerFil</title>
+        <title>Saulo Fernandez - Perfil</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
       </Head>
       {!fontLoaded ? (
