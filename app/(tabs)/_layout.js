@@ -1,18 +1,11 @@
 import { Tabs } from "expo-router";
 import { AboutIcon, HomeIcon, WorkIcon } from "../../components/Icons";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
-import { useEffect } from "react";
 
 export default function TabsLayout() {
   const { height } = useWindowDimensions();
-  console.log(height);
-
-  useEffect(() => {
-    console.log("useEffect:" + toString(height));
-  }, []);
-
   return (
-    <View id="bestview" style={styles.background}>
+    <View id="bestview" style={styles.background(height - 63)}>
       <Tabs
         screenOptions={{
           headerShown: false,
@@ -51,8 +44,8 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
-  background: {
+  background: (thing) => ({
+    height: thing,
     display: "flex",
-    height: "calc(100vh - 100px)",
-  },
+  }),
 });
