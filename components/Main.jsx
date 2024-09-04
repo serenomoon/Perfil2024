@@ -103,6 +103,7 @@ export function Main() {
         <title>Saulo Fernandez - Perfil</title>
         <meta name="description" content="Perfil de Saulo Fernández" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta property="twitter:title" content="Perfil de Saulo Fernández" />
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://metatags.io/" />
         <meta property="twitter:title" content="Perfil de Saulo Fernández" />
