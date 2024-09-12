@@ -105,14 +105,8 @@ export function Main() {
         <meta name="description" content="Perfil de Saulo Fernández" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta property="twitter:title" content="Perfil de Saulo Fernández" />
-        <meta
-          property="twitter:card"
-          content="https://perfil2024-alpha.vercel.app/assets/components/img/saulo.0cb53ff8dd0add046d643e922b9d5357.png"
-        />
-        <meta
-          property="twitter:url"
-          content="https://perfil2024-alpha.vercel.app/"
-        />
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://metatags.io/" />
         <meta property="twitter:title" content="Perfil de Saulo Fernández" />
         <meta
           property="twitter:description"
@@ -128,6 +122,11 @@ export function Main() {
           content="https://perfil2024-alpha.vercel.app/assets/components/img/saulo.0cb53ff8dd0add046d643e922b9d5357.png"
         />
         <meta property="og:title" content="Perfil de Saulo Fernández" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1554310273693838"
+          crossOrigin="anonymous"
+        ></script>
       </Head>
       {!fontLoaded ? (
         <ActivityIndicator size="large" color="#f8615a" />
