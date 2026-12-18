@@ -1,0 +1,724 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Natural document scrolling with full-bleed viewport width (no Windows scrollbar jump or gutter strip) */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Text shadow utilities matching original React Native textShadow styles */
+.text-shadow-rojito-1 {
+  text-shadow: 1px 1px 1px #ec4b43;
+}
+
+.text-shadow-rojito-2 {
+  text-shadow: 2px 2px 1px #ec4b43;
+}
+
+.text-shadow-black-1 {
+  text-shadow: 1px 1px 1px #000000;
+}
+
+.text-shadow-salmon-1 {
+  text-shadow: 1px 1px 1px #f8615a;
+}
+
+.drop-shadow-rojito-2 {
+  filter: drop-shadow(2px 2px 1px #ec4b43);
+}
+
+/* Sticker-style silhouette outline hugging transparent PNG contours */
+.png-outline-mostaza {
+  filter:
+    drop-shadow(1px 0 0 #ffd868) drop-shadow(-1px 0 0 #ffd868) drop-shadow(0 1px 0 #ffd868) drop-shadow(0 -1px 0 #ffd868) drop-shadow(0.75px 0.75px 0 #ffd868) drop-shadow(-0.75px -0.75px 0 #ffd868) drop-shadow(0.75px -0.75px 0 #ffd868) drop-shadow(-0.75px 0.75px 0 #ffd868) drop-shadow(0 6px 12px rgba(13, 19, 38, 0.45));
+}
+
+.png-outline-mostaza-sm {
+  filter:
+    drop-shadow(1px 0 0 #ffd868) drop-shadow(-1px 0 0 #ffd868) drop-shadow(0 1px 0 #ffd868) drop-shadow(0 -1px 0 #ffd868);
+}
+
+/* Poster-style typography outlines floating directly over illustrated skies */
+.poster-title-outline {
+  text-shadow:
+    2px 2px 0 #1f362d,
+    -1.5px -1.5px 0 #1f362d,
+    1.5px -1.5px 0 #1f362d,
+    -1.5px 1.5px 0 #1f362d,
+    0 6px 18px rgba(13, 19, 38, 0.55);
+}
+
+.poster-subtitle-outline {
+  text-shadow:
+    1.5px 1.5px 0 #1f362d,
+    -1px -1px 0 #1f362d,
+    1px -1px 0 #1f362d,
+    -1px 1px 0 #1f362d,
+    0 3px 10px rgba(13, 19, 38, 0.65);
+}
+
+@keyframes ghibliFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-ghibli-float {
+  animation: ghibliFloat 4.2s ease-in-out infinite;
+}
+
+.animate-ghibli-float-delayed {
+  animation: ghibliFloat 4.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes ghibliFloatSubtle {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+.animate-ghibli-float-subtle {
+  animation: ghibliFloatSubtle 5.5s ease-in-out infinite;
+}
+
+@keyframes cloudBreathe {
+
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+
+  50% {
+    transform: scale(1.010) translateY(-2px);
+  }
+}
+
+.animate-cloud-breathe {
+  animation: cloudBreathe 5.6s ease-in-out infinite;
+}
+
+@keyframes ghibliPopBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.6);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.08);
+  }
+
+  78% {
+    transform: translateY(2px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ghibli-pop-bounce {
+  animation: ghibliPopBounce 550ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes wipeFadeLeftRight {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-8px);
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translateX(0);
+  }
+}
+
+.animate-wipe-ltr {
+  animation: wipeFadeLeftRight 950ms ease-out forwards;
+}
+
+@keyframes cursorBlink {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-ink-cursor {
+  animation: cursorBlink 750ms step-end infinite;
+}
+
+/* 6. Respect reduced motion preference for ambient Susuwatari & route transitions */
+@media (prefers-reduced-motion: reduce) {
+
+  .susuwatari-layer,
+  .animate-viewmaster-shutter {
+    display: none;
+  }
+
+  .animate-viewmaster-slide-right,
+  .animate-viewmaster-slide-left {
+    animation: none;
+  }
+}
+
+/* 7. Retro View-Master directional slide-reel transition on route changes */
+@keyframes viewMasterSlideRight {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform-origin: 50% 145%;
+    transform: rotate(5.5deg) translateX(28px) scale(0.96);
+  }
+
+  68% {
+    opacity: 1;
+    filter: blur(1.2px);
+    transform-origin: 50% 145%;
+    transform: rotate(-0.45deg) translateX(-2px) scale(1.004);
+  }
+
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes viewMasterSlideLeft {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform-origin: 50% 145%;
+    transform: rotate(-5.5deg) translateX(-28px) scale(0.96);
+  }
+
+  68% {
+    opacity: 1;
+    filter: blur(1.2px);
+    transform-origin: 50% 145%;
+    transform: rotate(0.45deg) translateX(2px) scale(1.004);
+  }
+
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+.animate-viewmaster-slide-right {
+  animation: viewMasterSlideRight 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+.animate-viewmaster-slide-left {
+  animation: viewMasterSlideLeft 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+@keyframes viewMasterShutter {
+  0% {
+    opacity: 0.78;
+  }
+
+  22% {
+    opacity: 0.62;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.animate-viewmaster-shutter {
+  background: radial-gradient(ellipse at center,
+      rgba(22, 34, 29, 0.55) 0%,
+      rgba(13, 19, 17, 0.92) 72%,
+      rgba(8, 12, 11, 0.98) 100%);
+  animation: viewMasterShutter 440ms ease-out forwards;
+}
+
+/* 8. Persistent View-Master soft-edged viewfinder bezel with subtle warm sepia tint */
+.viewmaster-window {
+  background: radial-gradient(ellipse at center,
+      rgba(160, 118, 68, 0.02) 58%,
+      rgba(102, 68, 34, 0.14) 100%);
+  box-shadow:
+    0 0 0 48px #181512,
+    inset 0 0 8px 3px rgba(24, 21, 18, 0.78),
+    inset 0 0 28px 6px rgba(58, 40, 22, 0.34),
+    inset 0 0 64px 10px rgba(128, 86, 44, 0.15);
+}
+
+/* 9. Diagonal header reveal & smooth z-index priority during open/close on WorkCard */
+.work-card-slot {
+  z-index: 0;
+  transition: z-index 500ms linear;
+}
+
+.work-card-slot:hover,
+.work-card-slot:focus-within {
+  z-index: 35;
+  transition: z-index 0s;
+}
+
+.work-card-header {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .work-card-header {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 92%);
+}
+
+.work-card-cta {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-8px);
+  transition:
+    opacity 260ms ease-out,
+    clip-path 260ms ease-out,
+    transform 260ms ease-out;
+}
+
+.group:hover .work-card-cta,
+.group:focus-within .work-card-cta {
+  opacity: 1;
+  clip-path: inset(0 0% 0 0);
+  transform: translateX(0);
+  transition:
+    opacity 520ms ease-out 140ms,
+    clip-path 520ms ease-out 140ms,
+    transform 520ms ease-out 140ms;
+}
+
+@media (max-width: 639px),
+(prefers-reduced-motion: reduce) {
+  .work-card-cta {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 10. Ghibli warm shimmer for WorkCard skeletons & carousel page transitions */
+@keyframes ghibliShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ghibli-shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 216, 104, 0.22) 50%,
+      transparent 100%);
+  animation: ghibliShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes carouselSlideNext {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes carouselSlidePrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-carousel-next {
+  animation: carouselSlideNext 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-carousel-prev {
+  animation: carouselSlidePrev 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 11. Authentic continuous 35mm filmstrip sprockets & responsive slide width */
+.film-sprockets {
+  height: 24px;
+  background-color: #191714;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Crect x='9' y='5' width='14' height='14' rx='3' fill='%23FAF6EE' fill-opacity='0.92'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+.film-sprockets-rtl {
+  height: 24px;
+  background-color: #191714;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Crect x='9' y='5' width='14' height='14' rx='3' fill='%23FAF6EE' fill-opacity='0.92'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: right center;
+}
+
+/* Vertical 35mm sprocket track for the WorkDetailModal film frame */
+.film-sprockets-vertical {
+  width: 28px;
+  background-color: #191714;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='34' viewBox='0 0 28 34'%3E%3Crect x='6' y='10' width='16' height='14' rx='3' fill='%23FAF6EE' fill-opacity='0.92'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 12. Fast projector reel spin (right -> left) while loading + smooth mechanical brake from the right */
+@keyframes sprocketFastSpin {
+  from {
+    background-position-x: 0px;
+  }
+
+  to {
+    background-position-x: -32px;
+  }
+}
+
+.film-sprockets-fast {
+  animation: sprocketFastSpin 95ms linear infinite;
+}
+
+@keyframes filmFramesFastSpin {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(var(--slide-w) * -4));
+  }
+}
+
+.animate-film-fast-spin {
+  animation: filmFramesFastSpin 720ms linear infinite;
+  will-change: transform;
+}
+
+@keyframes filmReelBrake {
+  0% {
+    transform: translateX(calc(var(--slide-w) * 1.45));
+    filter: blur(2.2px);
+  }
+
+  80% {
+    transform: translateX(-6px);
+    filter: blur(0.25px);
+  }
+
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+.animate-film-brake {
+  animation: filmReelBrake 1100ms cubic-bezier(0.12, 0.9, 0.2, 1);
+  will-change: transform, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .film-sprockets-fast,
+  .animate-film-fast-spin,
+  .animate-film-brake,
+  .animate-modal-expand {
+    animation: none;
+  }
+}
+
+/* 13. Projected slide modal expand animation */
+@keyframes modalExpand {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: scale(0.88) translateY(14px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+.animate-modal-expand {
+  animation: modalExpand 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+.filmstrip-viewport {
+  --slide-w: 78%;
+}
+
+@media (min-width: 640px) {
+  .filmstrip-viewport {
+    --slide-w: 62%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .filmstrip-viewport {
+    --slide-w: 50%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .filmstrip-viewport {
+    --slide-w: 44%;
+  }
+}
+
+/* 1. Home background crossfade (dia -> tarde -> noche -> dia, 4s fade + 4s hold each = 24s) */
+@keyframes homeFadeDia {
+  0% {
+    opacity: 1;
+  }
+
+  16.67% {
+    opacity: 0;
+  }
+
+  66.67% {
+    opacity: 0;
+  }
+
+  83.33% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes homeFadeTarde {
+  0% {
+    opacity: 0;
+  }
+
+  16.67% {
+    opacity: 1;
+  }
+
+  33.33% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes homeFadeNoche {
+  0% {
+    opacity: 0;
+  }
+
+  33.33% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  66.67% {
+    opacity: 1;
+  }
+
+  83.33% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-home-dia {
+  animation: homeFadeDia 24s ease-in-out infinite;
+}
+
+.animate-home-tarde {
+  animation: homeFadeTarde 24s ease-in-out infinite;
+}
+
+.animate-home-noche {
+  animation: homeFadeNoche 24s ease-in-out infinite;
+}
+
+/* 2. About banner crossfade (aboutdia -> abouttarde -> aboutdia, 6s fade + 6s hold each = 24s) */
+@keyframes aboutFadeDia {
+  0% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes aboutFadeTarde {
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-about-dia {
+  animation: aboutFadeDia 24s ease-in-out infinite;
+}
+
+.animate-about-tarde {
+  animation: aboutFadeTarde 24s ease-in-out infinite;
+}
+
+/* 3. Kiki flying across sky (horizontal sweep + scaleX flip at edges, 8.2s infinite) */
+@keyframes kikiFlight {
+  0% {
+    transform: translateX(calc(-50vw - 100px)) scaleX(-1);
+  }
+
+  48.78% {
+    transform: translateX(calc(50vw + 100px)) scaleX(-1);
+  }
+
+  50% {
+    transform: translateX(calc(50vw + 100px)) scaleX(1);
+  }
+
+  98.78% {
+    transform: translateX(calc(-50vw - 100px)) scaleX(1);
+  }
+
+  100% {
+    transform: translateX(calc(-50vw - 100px)) scaleX(-1);
+  }
+}
+
+.animate-kiki-flight {
+  animation: kikiFlight 8.2s linear infinite;
+  will-change: transform;
+}
+
+/* 4. Scrolling bigcloud.png behind workviewback.png in Jobs (25s linear infinite) */
+@keyframes cloudScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-cloud-scroll {
+  animation: cloudScroll 25s linear infinite;
+  will-change: transform;
+}
+
+/* 5. Staggered JobCard fade-in entrance (opacity 0 -> 1, 1000ms, delay index * 250ms) */
+@keyframes jobCardFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-job-card {
+  opacity: 0;
+  animation: jobCardFadeIn 1000ms ease-out forwards;
+}

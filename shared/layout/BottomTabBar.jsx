@@ -1,0 +1,41 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { TAB_ITEMS } from "../config/navigation";
+
+export function BottomTabBar() {
+  const pathname = usePathname();
+
+  return (
+    <nav
+      aria-label="Navegación principal"
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 h-16 bg-parchment/95 backdrop-blur-md border-t border-forest/15 shadow-ghibli"
+    >
+      <div className="flex h-full w-full items-center justify-around px-2">
+        {TAB_ITEMS.map(({ href, label, Icon }) => {
+          const isActive = pathname === href;
+
+          return (
+            <Link
+              key={href}
+              href={href}
+              className="flex flex-1 items-center justify-center h-full"
+            >
+              <span
+                className={`flex flex-col items-center justify-center gap-0.5 text-xs transition-colors ${
+                  isActive
+                    ? "bg-mostaza/25 rounded-full px-3 py-1 text-salmon font-semibold"
+                    : "px-3 py-1 text-forest/70 hover:text-forest font-medium"
+                }`}
+              >
+                <Icon size={20} color="currentColor" />
+                <span>{label}</span>
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
