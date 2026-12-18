@@ -10,7 +10,7 @@ export function BottomTabBar() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="md:hidden fixed bottom-0 inset-x-0 z-50 h-16 bg-parchment/95 backdrop-blur-md border-t border-forest/15 shadow-ghibli"
+      className="md:hidden fixed bottom-1.5 inset-x-1.5 z-50 h-16 rounded-b-[20px] bg-parchment/95 backdrop-blur-md border-t border-forest/15 shadow-ghibli"
     >
       <div className="flex h-full w-full items-center justify-around px-2">
         {TAB_ITEMS.map(({ href, label, Icon }) => {
