@@ -15,6 +15,7 @@ import { WorkDetailModal } from "./WorkDetailModal";
 const SLIDE_SETTLE_MS = 520;
 const VISIBLE_SPIN_MS = 1100;
 const BRAKE_SETTLE_MS = 1120;
+const SWIPE_THRESHOLD_PX = 40;
 
 function BlankFilmFrame({ img, label }) {
   return (
@@ -125,6 +126,8 @@ export function WorksListSection() {
   const [isBraking, setIsBraking] = useState(false);
   const hasPlayedBrakeRef = useRef(false);
   const slideTimerRef = useRef(null);
+  const touchStartRef = useRef(null);
+  const suppressClickUntilRef = useRef(0);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -227,6 +230,34 @@ export function WorksListSection() {
     }, SLIDE_SETTLE_MS);
   };
 
+  const handleTouchStart = (event) => {
+    const touch = event.touches?.[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = event.changedTouches?.[0];
+    if (!start || !touch) return;
+
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+
+    if (
+      Math.abs(deltaX) >= SWIPE_THRESHOLD_PX &&
+      Math.abs(deltaX) > Math.abs(deltaY) * 1.2
+    ) {
+      suppressClickUntilRef.current = Date.now() + 260;
+      if (deltaX < 0) {
+        goToSlide(safeIndex + 1);
+      } else {
+        goToSlide(safeIndex - 1);
+      }
+    }
+  };
+
   // Track has a blank leader at index 0, real works at 1..N, and a blank trailer at N+1
   const trackItems = totalSlides > 0 ? [null, ...works, null] : [];
   const currentFrameCode = `${String(safeIndex + 1).padStart(2, "0")} / ${String(
@@ -316,7 +347,11 @@ export function WorksListSection() {
           frameLabel={`FRAME ${currentFrameCode}`}
           bottomTrack={sprocketIndicators}
         >
-          <div className="filmstrip-viewport w-full overflow-x-clip">
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="filmstrip-viewport w-full overflow-x-clip touch-pan-y"
+          >
             <div className={isBraking ? "animate-film-brake" : ""}>
               <div
                 className="flex items-start transition-transform duration-500 ease-out"
@@ -361,6 +396,7 @@ export function WorksListSection() {
                         frameNumber={frameNumber}
                         isSliding={isSliding}
                         onOpen={() => {
+                          if (Date.now() < suppressClickUntilRef.current) return;
                           playRandomFilmReelSound();
                           setSelectedModal({ work: item, frameNumber });
                         }}
