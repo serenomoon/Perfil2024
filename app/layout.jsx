@@ -31,22 +31,67 @@ const merriweather = localFont({
   display: "swap",
 });
 
+const SITE_URL = "https://saulofernandez.com.ar";
+
 export const metadata = {
-  title: "Saulo Fernandez - Perfil",
-  description: "Perfil de Saulo Fernández",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Saulo Fernández | Desarrollador Full-Stack",
+    template: "%s | Saulo Fernández",
+  },
+  description:
+    "Portfolio de Saulo Fernández — Técnico Universitario en Programación y Desarrollador Full-Stack enfocado en React, Next.js, Angular, React Native y Node.js.",
+  keywords: [
+    "Saulo Fernández",
+    "Desarrollador Full-Stack",
+    "Desarrollador Frontend",
+    "Técnico Universitario en Programación",
+    "React",
+    "Next.js",
+    "Angular",
+    "React Native",
+    "Node.js",
+    "NestJS",
+    "TypeScript",
+    "Portfolio",
+    "Argentina",
+  ],
+  authors: [{ name: "Saulo Fernández", url: SITE_URL }],
+  creator: "Saulo Fernández",
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/img/favicon.png",
+    apple: "/img/favicon.png",
   },
   openGraph: {
-    title: "Perfil de Saulo Fernández",
-    description: "Perfil de Saulo Fernández",
-    images: ["/img/saulo.png"],
+    type: "website",
+    locale: "es_AR",
+    url: SITE_URL,
+    siteName: "Saulo Fernández",
+    title: "Saulo Fernández | Desarrollador Full-Stack",
+    description:
+      "Técnico Universitario en Programación y Desarrollador Full-Stack. Explorá mis proyectos, experiencia y formas de contacto.",
+    images: [
+      {
+        url: "/img/saulo.png",
+        width: 512,
+        height: 512,
+        alt: "Saulo Fernández",
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Perfil de Saulo Fernández",
-    description: "Perfil de Saulo Fernández",
+    card: "summary",
+    title: "Saulo Fernández | Desarrollador Full-Stack",
+    description:
+      "Técnico Universitario en Programación y Desarrollador Full-Stack. Explorá mis proyectos, experiencia y formas de contacto.",
     images: ["/img/saulo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
