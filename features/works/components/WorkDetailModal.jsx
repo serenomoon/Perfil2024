@@ -2,9 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { extractWorkTechnologies } from "../lib/workHelpers";
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
+import {
+  extractWorkTechnologies,
+  getLocalizedWorkMessage,
+  getLocalizedWorkTitle,
+} from "../lib/workHelpers";
 
 export function WorkDetailModal({ work, frameNumber, onClose }) {
+  const { lang, t } = useLanguage();
+  const modalCopy = t.works.modal;
   const scrollContainerRef = useRef(null);
   const parallaxImgRef = useRef(null);
 
@@ -41,6 +48,8 @@ export function WorkDetailModal({ work, frameNumber, onClose }) {
   if (!work || typeof document === "undefined") return null;
 
   const technologies = extractWorkTechnologies(work);
+  const title = getLocalizedWorkTitle(work, lang);
+  const message = getLocalizedWorkMessage(work, lang);
 
   return createPortal(
     <div
@@ -84,7 +93,7 @@ export function WorkDetailModal({ work, frameNumber, onClose }) {
                 <img
                   ref={parallaxImgRef}
                   src={work.uploadimg}
-                  alt={work.titleesp}
+                  alt={title}
                   className="h-full w-full object-cover will-change-transform"
                 />
                 <div
@@ -94,7 +103,7 @@ export function WorkDetailModal({ work, frameNumber, onClose }) {
               </div>
             ) : (
               <div className="flex h-48 w-full items-center justify-center bg-cream/80 text-sm text-ink-muted">
-                Imagen no disponible
+                {modalCopy.imageUnavailable}
               </div>
             )}
 
@@ -104,7 +113,7 @@ export function WorkDetailModal({ work, frameNumber, onClose }) {
                 id="work-modal-title"
                 className="text-center font-merriweather text-2xl sm:text-3xl font-bold text-forest"
               >
-                {work.titleesp}
+                {title}
               </h2>
 
               <div
@@ -117,7 +126,7 @@ export function WorkDetailModal({ work, frameNumber, onClose }) {
               </div>
 
               <p className="mx-auto max-w-3xl whitespace-pre-line text-center sm:text-left text-base sm:text-lg leading-relaxed text-ink-muted">
-                {work.messageesp}
+                {message}
               </p>
 
               <div
@@ -127,7 +136,7 @@ export function WorkDetailModal({ work, frameNumber, onClose }) {
               >
                 {technologies.length > 0 && (
                   <div
-                    aria-label="Tecnologías utilizadas"
+                    aria-label={modalCopy.technologiesAria}
                     className="flex flex-wrap items-center justify-center sm:justify-start gap-2"
                   >
                     {technologies.map((tech) => (
@@ -148,7 +157,7 @@ export function WorkDetailModal({ work, frameNumber, onClose }) {
                     rel="noopener noreferrer"
                     className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-transparent bg-salmon px-7 py-2.5 text-sm sm:text-base font-semibold text-white shadow-ghibli transition-all duration-200 hover:-translate-y-0.5 hover:bg-rojito active:border-rojito active:bg-white active:text-rojito"
                   >
-                    <span>Ir a ver</span>
+                    <span>{modalCopy.visitProject}</span>
                     <span aria-hidden="true">→</span>
                   </a>
                 )}

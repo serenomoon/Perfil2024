@@ -1,9 +1,15 @@
+"use client";
+
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 import { Screen } from "../../../shared/layout/Screen";
-import { SKILLS_INTRO, SKILL_PILLARS } from "../data/skillsContent";
+import { SKILL_PILLARS } from "../data/skillsContent";
 import { BaronDialogueFooter } from "./BaronDialogueFooter";
 import { WorksListSection } from "./WorksListSection";
 
 export function WorksView() {
+  const { t } = useLanguage();
+  const { works } = t;
+
   return (
     <Screen className="bg-[#07061c]">
       <div className="bg-[#07061c] w-full overflow-x-hidden">
@@ -11,7 +17,7 @@ export function WorksView() {
           <div className="relative h-72 sm:h-80 md:h-96 w-full overflow-hidden">
             <img
               src="/img/worksback.jpg"
-              alt="Mis Trabajos"
+              alt={works.heroAlt}
               className="w-full h-full object-cover block"
             />
             <div
@@ -20,7 +26,7 @@ export function WorksView() {
             />
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pt-16 text-center">
               <h1 className="font-sacramento text-6xl sm:text-7xl text-mostaza poster-title-outline animate-ghibli-float">
-                Mis Trabajos!
+                {works.heroTitle}
               </h1>
 
               <div className="flex flex-row items-center justify-center gap-2 my-2">
@@ -30,7 +36,7 @@ export function WorksView() {
               </div>
 
               <p className="inline-flex items-center rounded-full border border-mostaza/50 bg-forest/80 px-4 py-1 text-xs sm:text-sm font-medium text-mostaza shadow-md backdrop-blur-sm">
-                Experiencia con Código
+                {works.heroBadge}
               </p>
             </div>
           </div>
@@ -49,44 +55,49 @@ export function WorksView() {
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-8">
               <h2 className="font-merriweather text-2xl sm:text-3xl text-mostaza poster-subtitle-outline text-center">
-                {SKILLS_INTRO.heading}
+                {works.skillsIntro.heading}
               </h2>
 
               <p className="max-w-3xl mx-auto text-center text-parchment/90 text-base sm:text-lg leading-relaxed mt-3 mb-8">
-                {SKILLS_INTRO.description}
+                {works.skillsIntro.description}
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {SKILL_PILLARS.map((pillar) => (
-                  <article
-                    key={pillar.id}
-                    className="rounded-2xl border border-mostaza/20 bg-forest-dark/65 p-6 backdrop-blur-md shadow-ghibli hover:border-mostaza/50 transition-colors flex flex-col"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-merriweather text-lg sm:text-xl font-semibold text-mostaza">
-                        {pillar.title}
-                      </h3>
-                      {pillar.badge && (
-                        <span className="bg-salmon text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
-                          {pillar.badge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm text-parchment/85 mt-2 leading-relaxed">
-                      {pillar.description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {pillar.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="bg-parchment/15 border border-mostaza/20 text-parchment text-xs sm:text-sm font-medium px-3 py-1 rounded-full"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                ))}
+                {SKILL_PILLARS.map((pillar) => {
+                  const localizedPillar =
+                    works.skillPillars[pillar.id] ?? pillar;
+
+                  return (
+                    <article
+                      key={pillar.id}
+                      className="rounded-2xl border border-mostaza/20 bg-forest-dark/65 p-6 backdrop-blur-md shadow-ghibli hover:border-mostaza/50 transition-colors flex flex-col"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-merriweather text-lg sm:text-xl font-semibold text-mostaza">
+                          {localizedPillar.title}
+                        </h3>
+                        {localizedPillar.badge && (
+                          <span className="bg-salmon text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
+                            {localizedPillar.badge}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm text-parchment/85 mt-2 leading-relaxed">
+                        {localizedPillar.description}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {localizedPillar.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="bg-parchment/15 border border-mostaza/20 text-parchment text-xs sm:text-sm font-medium px-3 py-1 rounded-full"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
 

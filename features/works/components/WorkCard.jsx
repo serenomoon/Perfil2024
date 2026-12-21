@@ -1,7 +1,19 @@
+"use client";
+
 import Link from "next/link";
-import { buildWorkPath, truncateDescription } from "../lib/workHelpers";
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
+import {
+  buildWorkPath,
+  getLocalizedWorkMessage,
+  getLocalizedWorkTitle,
+  truncateDescription,
+} from "../lib/workHelpers";
 
 export function WorkCard({ work }) {
+  const { lang, t } = useLanguage();
+  const title = getLocalizedWorkTitle(work, lang);
+  const message = getLocalizedWorkMessage(work, lang);
+
   return (
     <Link
       href={buildWorkPath(work)}
@@ -10,7 +22,7 @@ export function WorkCard({ work }) {
       <div className="work-card-header relative h-48 w-full overflow-hidden bg-forest-dark">
         <img
           src={work.uploadimg}
-          alt={work.titleesp}
+          alt={title}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <div
@@ -19,7 +31,7 @@ export function WorkCard({ work }) {
         />
         <div className="absolute inset-x-0 bottom-0 p-4 pb-5">
           <h3 className="font-merriweather text-lg sm:text-xl font-bold leading-snug text-mostaza drop-shadow-sm transition-transform duration-500 group-hover:-translate-y-0.5">
-            {work.titleesp}
+            {title}
           </h3>
         </div>
       </div>
@@ -28,10 +40,10 @@ export function WorkCard({ work }) {
         <div className="overflow-hidden">
           <div className="px-5 py-4">
             <p className="text-sm leading-relaxed text-ink-muted">
-              {truncateDescription(work.messageesp, 110)}
+              {truncateDescription(message, 110)}
             </p>
             <span className="work-card-cta mt-3 inline-block border-b border-transparent text-xs font-bold uppercase tracking-wider text-salmon group-hover:border-salmon">
-              Ver proyecto →
+              {t.works.list.viewProject} →
             </span>
           </div>
         </div>

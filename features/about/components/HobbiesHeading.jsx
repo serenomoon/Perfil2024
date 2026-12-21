@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 
-const FULL_TITLE = "Cosas que me apasionan";
 const TYPE_START_DELAY_MS = 400;
 const TYPE_CHAR_INTERVAL_MS = 88;
 const CURSOR_LINGER_MS = 1800;
 
 export function HobbiesHeading() {
+  const { t } = useLanguage();
+  const fullTitle = t.about.hobbies.title;
   const containerRef = useRef(null);
+  const hasFinishedInitialTypeRef = useRef(false);
   const [hasEntered, setHasEntered] = useState(false);
   const [typedLength, setTypedLength] = useState(0);
   const [showCursor, setShowCursor] = useState(true);
@@ -33,27 +36,38 @@ export function HobbiesHeading() {
   }, []);
 
   useEffect(() => {
-    if (!hasEntered || typedLength >= FULL_TITLE.length) return;
+    if (hasFinishedInitialTypeRef.current) {
+      setTypedLength(fullTitle.length);
+    }
+  }, [fullTitle]);
+
+  useEffect(() => {
+    if (!hasEntered || typedLength >= fullTitle.length) {
+      if (hasEntered && typedLength >= fullTitle.length) {
+        hasFinishedInitialTypeRef.current = true;
+      }
+      return;
+    }
 
     const delay =
       typedLength === 0 ? TYPE_START_DELAY_MS : TYPE_CHAR_INTERVAL_MS;
 
     const timerId = window.setTimeout(() => {
-      setTypedLength((prev) => Math.min(prev + 1, FULL_TITLE.length));
+      setTypedLength((prev) => Math.min(prev + 1, fullTitle.length));
     }, delay);
 
     return () => window.clearTimeout(timerId);
-  }, [hasEntered, typedLength]);
+  }, [hasEntered, typedLength, fullTitle.length]);
 
   useEffect(() => {
-    if (!hasEntered || typedLength < FULL_TITLE.length || !showCursor) return;
+    if (!hasEntered || typedLength < fullTitle.length || !showCursor) return;
 
     const lingerId = window.setTimeout(() => {
       setShowCursor(false);
     }, CURSOR_LINGER_MS);
 
     return () => window.clearTimeout(lingerId);
-  }, [hasEntered, typedLength, showCursor]);
+  }, [hasEntered, typedLength, showCursor, fullTitle.length]);
 
   return (
     <div
@@ -64,15 +78,15 @@ export function HobbiesHeading() {
         className={`inline-block text-xs font-semibold uppercase tracking-[0.2em] text-salmon ${hasEntered ? "animate-wipe-ltr" : "opacity-0"
           }`}
       >
-        Un poco más sobre mí
+        {t.about.hobbies.eyebrow}
       </span>
 
       <h2
         className="mt-1.5 min-h-[2.25rem] sm:min-h-[2.5rem] font-ink text-2xl sm:text-3xl tracking-wide text-forest"
-        aria-label={FULL_TITLE}
+        aria-label={fullTitle}
       >
         <span className="relative inline-block" aria-hidden="true">
-          {FULL_TITLE.slice(0, typedLength)}
+          {fullTitle.slice(0, typedLength)}
           {hasEntered && showCursor && (
             <span
               aria-hidden="true"

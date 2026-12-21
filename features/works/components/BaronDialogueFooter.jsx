@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 
 const SECOND_BUBBLE_DELAY_MS = 1000;
 const THIRD_BUBBLE_DELAY_MS = 2400;
@@ -35,6 +36,8 @@ function DialogueBubble({
 }
 
 export function BaronDialogueFooter() {
+  const { t } = useLanguage();
+  const baron = t.works.baron;
   const sectionRef = useRef(null);
   const [step, setStep] = useState(0);
 
@@ -96,7 +99,7 @@ export function BaronDialogueFooter() {
               visible={step >= 1}
               className="max-w-xs text-center sm:text-right text-ink-muted"
             >
-              ¿Realmente hiciste todo esto por vos mismo?
+              {baron.haruFirst}
             </DialogueBubble>
 
             <DialogueBubble
@@ -105,14 +108,14 @@ export function BaronDialogueFooter() {
               accent
               className="max-w-[220px] text-center sm:text-right font-merriweather font-semibold text-salmon"
             >
-              ¿Qué es StackOverflow?
+              {baron.haruSecond}
             </DialogueBubble>
           </div>
 
           {/* Center illustration: Haru & Baron */}
           <img
             src="/img/ofcorse.png"
-            alt="Haru y el Barón conversando"
+            alt={baron.imgAlt}
             className="mx-auto h-36 w-36 sm:h-44 sm:w-44 object-contain drop-shadow-md shrink-0"
           />
 
@@ -123,8 +126,7 @@ export function BaronDialogueFooter() {
               visible={step >= 2}
               className="max-w-xs text-center sm:text-left text-ink-muted"
             >
-              Por supuesto, no soy sólo un gato que se lame la entrepierna...
-              ¿StackOverflow cuenta como ayuda?
+              {baron.baronReply}
             </DialogueBubble>
           </div>
         </div>

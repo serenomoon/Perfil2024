@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 import { VolumeOffIcon, VolumeOnIcon } from "./Icons";
 
 const TRACK_SRC = encodeURI("/sounds/Carrying You Azumi Inoue.mp3");
@@ -10,6 +11,7 @@ const MUTED_STORAGE_KEY = "perfil-ambient-music-muted";
 export function AmbientMusicButton() {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -75,8 +77,8 @@ export function AmbientMusicButton() {
       <button
         type="button"
         onClick={handleToggle}
-        title={isPlaying ? "Silenciar música" : "Activar música"}
-        aria-label={isPlaying ? "Silenciar música" : "Activar música"}
+        title={isPlaying ? t.nav.audioMute : t.nav.audioPlay}
+        aria-label={isPlaying ? t.nav.audioMute : t.nav.audioPlay}
         aria-pressed={isPlaying}
         className={`inline-flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${
           isPlaying

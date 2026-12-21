@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 import { SOCIAL_LINKS } from "../data/socialLinks";
 
 const REVEAL_THRESHOLD = 0.85;
@@ -8,6 +9,7 @@ const MAX_SIDE_SHIFT_PERCENT = 42;
 const MAX_FOREGROUND_BLUR_PX = 4.2;
 
 export function ContactView() {
+  const { t } = useLanguage();
   const runwayRef = useRef(null);
   const bgRef = useRef(null);
   const rightRef = useRef(null);
@@ -136,7 +138,7 @@ export function ContactView() {
           className="pointer-events-none absolute inset-x-0 bottom-10 z-[15] flex justify-center"
         >
           <span className="animate-ghibli-float rounded-full border border-mostaza/45 bg-forest-dark/75 px-5 py-2 font-merriweather text-sm text-mostaza shadow-ghibli backdrop-blur-md">
-            Scrolleá para entrar ↓
+            {t.contact.scrollHint}
           </span>
         </div>
 
@@ -152,7 +154,7 @@ export function ContactView() {
               : "opacity-0 -translate-y-4"
               }`}
           >
-            Contacto!
+            {t.contact.title}
           </h1>
 
           {/* 2. Card appears second */}
@@ -168,13 +170,13 @@ export function ContactView() {
             <div className="mx-auto h-48 w-48 sm:h-56 sm:w-56 overflow-hidden rounded-2xl bg-cream ring-2 ring-salmon/20 shadow-ghibli">
               <img
                 src="/img/contactback.jpg"
-                alt="Contacto"
+                alt={t.contact.imgAlt}
                 className="h-full w-full object-cover"
               />
             </div>
 
             <p className="mt-5 font-merriweather text-sm sm:text-base text-ink-muted">
-              Escribime o encontrame por acá
+              {t.contact.subtitle}
             </p>
 
             {/* 3. Social buttons pop in one by one from left to right */}

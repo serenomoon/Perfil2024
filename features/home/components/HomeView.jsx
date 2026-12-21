@@ -1,6 +1,11 @@
+"use client";
+
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 import { Screen } from "../../../shared/layout/Screen";
 
 export function HomeView() {
+  const { t } = useLanguage();
+
   return (
     <Screen className="relative overflow-hidden h-[calc(100dvh-4rem)] !min-h-[calc(100dvh-4rem)] md:h-dvh md:!min-h-dvh">
       {/* 3-layer day / afternoon / night crossfade animation */}
@@ -47,15 +52,15 @@ export function HomeView() {
         />
 
         <h1 className="mt-3 font-sacramento text-6xl sm:text-7xl md:text-8xl leading-none text-mostaza poster-title-outline animate-ghibli-float-delayed">
-          Hola, soy Saulo!
+          {t.home.greeting}
         </h1>
 
         <p className="mt-3 font-merriweather text-lg sm:text-2xl text-white tracking-wide poster-subtitle-outline">
-          Desarrollador Full-Stack
+          {t.home.role}
         </p>
 
         <span className="mt-3 inline-flex items-center rounded-full border border-mostaza/50 bg-forest/80 px-4 py-1 text-xs sm:text-sm font-medium text-mostaza shadow-md backdrop-blur-sm">
-          Técnico Universitario en Programación
+          {t.home.degreeBadge}
         </span>
       </div>
     </Screen>

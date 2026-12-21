@@ -1,10 +1,16 @@
+"use client";
+
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 import { Screen } from "../../../shared/layout/Screen";
 import { MediaOverlayCard } from "../../../shared/ui/MediaOverlayCard";
-import { ABOUT_BIO, ABOUT_HOBBIES, EDUCATION } from "../data/aboutContent";
+import { ABOUT_HOBBY_MEDIA } from "../data/aboutContent";
 import { HobbiesHeading } from "./HobbiesHeading";
 import { KikiCvBanner } from "./KikiCvBanner";
 
 export function AboutView() {
+  const { t } = useLanguage();
+  const { bio, education, hobbies } = t.about;
+
   return (
     <Screen className="bg-parchment">
       <div className="w-full overflow-x-hidden bg-parchment">
@@ -44,7 +50,7 @@ export function AboutView() {
         <section className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 pb-20 sm:pb-24">
           <div className="flex flex-col items-center text-center">
             <h1 className="font-sacramento text-5xl sm:text-6xl text-salmon">
-              Sobre mí
+              {t.about.heading}
             </h1>
             <div
               aria-hidden="true"
@@ -59,13 +65,13 @@ export function AboutView() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-7 xl:col-span-8 rounded-2xl border border-forest/15 border-l-4 border-l-salmon bg-white/95 p-6 sm:p-8 shadow-ghibli flex flex-col justify-center gap-4">
               <p className="text-lg sm:text-xl font-semibold leading-snug text-forest">
-                {ABOUT_BIO.lead}
+                {bio.lead}
               </p>
               <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                {ABOUT_BIO.body}
+                {bio.body}
               </p>
               <p className="pt-1 font-merriweather text-base sm:text-lg text-salmon">
-                {ABOUT_BIO.punchline}
+                {bio.punchline}
               </p>
             </div>
 
@@ -73,22 +79,22 @@ export function AboutView() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-semibold uppercase tracking-widest text-salmon">
-                    Formación Académica
+                    {education.sectionLabel}
                   </p>
                   <span className="rounded-full bg-mostaza/50 px-3 py-0.5 text-xs font-semibold text-forest">
-                    {EDUCATION.year}
+                    {education.year}
                   </span>
                 </div>
                 <h2 className="mt-3 font-merriweather text-xl font-bold leading-snug text-forest">
-                  {EDUCATION.degree}
+                  {education.degree}
                 </h2>
                 <p className="mt-1.5 text-sm text-ink-muted">
-                  {EDUCATION.institution} · {EDUCATION.location}
+                  {education.institution} · {education.location}
                 </p>
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                {EDUCATION.highlights.map((item) => (
+                {education.highlights.map((item) => (
                   <span
                     key={item}
                     className="rounded-full border border-forest/10 bg-white/90 px-3 py-1 text-xs text-ink-muted"
@@ -106,15 +112,18 @@ export function AboutView() {
           <HobbiesHeading />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {ABOUT_HOBBIES.map((hobby, index) => (
-              <MediaOverlayCard
-                key={hobby.id}
-                img={hobby.img}
-                title={hobby.title}
-                description={hobby.description}
-                tiltDirection={index % 2 === 0 ? "left" : "right"}
-              />
-            ))}
+            {ABOUT_HOBBY_MEDIA.map((hobby, index) => {
+              const copy = hobbies.items[hobby.id];
+              return (
+                <MediaOverlayCard
+                  key={hobby.id}
+                  img={hobby.img}
+                  title={copy.title}
+                  description={copy.description}
+                  tiltDirection={index % 2 === 0 ? "left" : "right"}
+                />
+              );
+            })}
           </div>
         </section>
 

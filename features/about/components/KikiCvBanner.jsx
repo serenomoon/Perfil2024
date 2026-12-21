@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CV_URL } from "../data/aboutContent";
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 
 const MISSED_ATTEMPTS_TO_REVEAL = 3;
 
 export function KikiCvBanner() {
+  const { t } = useLanguage();
+  const cv = t.about.cv;
   const [missedAttempts, setMissedAttempts] = useState(0);
   const caughtViaPointerRef = useRef(false);
   const showDirectCvButton = missedAttempts >= MISSED_ATTEMPTS_TO_REVEAL;
@@ -19,7 +21,7 @@ export function KikiCvBanner() {
   const handleKikiPointerDown = (event) => {
     event.stopPropagation();
     caughtViaPointerRef.current = true;
-    window.open(CV_URL, "_blank", "noopener,noreferrer");
+    window.open(cv.url, "_blank", "noopener,noreferrer");
   };
 
   const handleKikiClick = (event) => {
@@ -48,23 +50,23 @@ export function KikiCvBanner() {
         />
 
         <p className="animate-cloud-breathe relative z-10 px-4 text-center font-ink text-2xl sm:text-3xl font-medium tracking-wider text-ink drop-shadow-[0_1px_10px_rgba(250,246,238,0.95)]">
-          Kiki tiene mi CV, ¡atrapala!
+          {cv.callout}
         </p>
 
         <div className="animate-kiki-flight relative z-10">
           <a
             className="flex h-28 items-center justify-center px-3 transition-transform duration-200 hover:scale-110 cursor-pointer"
-            href={CV_URL}
+            href={cv.url}
             target="_blank"
             rel="noopener noreferrer"
             draggable={false}
             onPointerDown={handleKikiPointerDown}
             onClick={handleKikiClick}
-            aria-label="Descargar CV de Saulo Fernández"
+            aria-label={cv.ariaLabel}
           >
             <img
               src="/img/kiki.webp"
-              alt="Kiki llevando el CV"
+              alt={cv.kikiAlt}
               draggable={false}
               className="h-[100px] w-[150px] object-contain drop-shadow-[0_6px_12px_rgba(31,54,45,0.35)]"
             />
@@ -74,14 +76,14 @@ export function KikiCvBanner() {
         <div className="relative z-10 flex min-h-[42px] items-center justify-center">
           {showDirectCvButton && (
             <a
-              href={CV_URL}
+              href={cv.url}
               target="_blank"
               rel="noopener noreferrer"
               onPointerDown={(event) => event.stopPropagation()}
               onClick={(event) => event.stopPropagation()}
               className="animate-ghibli-pop-bounce inline-flex items-center justify-center rounded-full border-2 border-ink/85 bg-salmon px-5 py-2 font-sans text-xs sm:text-sm font-bold tracking-wide text-white shadow-[0_3px_0_rgba(38,45,42,0.35)] transition-colors duration-200 hover:bg-rojito"
             >
-              ¿Vuela muy rápido? Abrí el CV directo
+              {cv.directButton}
             </a>
           )}
         </div>

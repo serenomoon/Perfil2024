@@ -1,13 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../../shared/i18n/LanguageContext";
 import {
   playRandomFilmReelSound,
   startFilmReelSpinSound,
   stopFilmReelSpinSound,
 } from "../../../shared/lib/viewMasterSound";
 import { useWorks } from "../hooks/useWorks";
-import { truncateDescription } from "../lib/workHelpers";
+import {
+  getLocalizedWorkMessage,
+  getLocalizedWorkTitle,
+  truncateDescription,
+} from "../lib/workHelpers";
 import { FilmReelFrame } from "./FilmReelFrame";
 import { WorkCardSkeletonGrid } from "./WorkCardSkeleton";
 import { WorkDetailModal } from "./WorkDetailModal";
@@ -40,13 +45,16 @@ function BlankFilmFrame({ img, label }) {
   );
 }
 
-function ActiveFilmSlide({ work, frameNumber, isSliding, onOpen }) {
+function ActiveFilmSlide({ work, lang, copy, frameNumber, isSliding, onOpen }) {
+  const title = getLocalizedWorkTitle(work, lang);
+  const message = getLocalizedWorkMessage(work, lang);
+
   return (
     <div className="relative sm:h-72 z-20">
       <button
         type="button"
         onClick={onOpen}
-        aria-label={`Abrir detalle de ${work.titleesp}`}
+        aria-label={`${copy.openDetailAria} ${title}`}
         className={`flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-mostaza/30 bg-white text-left shadow-ghibli-lg transition-all duration-500 ease-out sm:absolute sm:inset-x-0 sm:top-0 active:opacity-95 ${isSliding
           ? "pointer-events-none"
           : "group hover:-translate-y-1 hover:border-salmon/60"
@@ -55,7 +63,7 @@ function ActiveFilmSlide({ work, frameNumber, isSliding, onOpen }) {
         <div className="work-card-header relative h-64 sm:h-72 w-full overflow-hidden bg-forest-dark">
           <img
             src={work.uploadimg}
-            alt={work.titleesp}
+            alt={title}
             draggable={false}
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
@@ -68,7 +76,7 @@ function ActiveFilmSlide({ work, frameNumber, isSliding, onOpen }) {
           </span>
           <div className="absolute inset-x-0 bottom-0 p-5 pb-6">
             <h3 className="font-merriweather text-xl sm:text-2xl font-bold leading-snug text-mostaza drop-shadow-sm transition-transform duration-500 group-hover:-translate-y-0.5">
-              {work.titleesp}
+              {title}
             </h3>
           </div>
         </div>
@@ -77,10 +85,10 @@ function ActiveFilmSlide({ work, frameNumber, isSliding, onOpen }) {
           <div className="overflow-hidden">
             <div className="px-6 py-4">
               <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                {truncateDescription(work.messageesp, 150)}
+                {truncateDescription(message, 150)}
               </p>
               <span className="work-card-cta mt-3 inline-block border-b border-transparent text-xs font-bold uppercase tracking-wider text-salmon group-hover:border-salmon">
-                Ver proyecto →
+                {copy.viewProject} →
               </span>
             </div>
           </div>
@@ -90,17 +98,19 @@ function ActiveFilmSlide({ work, frameNumber, isSliding, onOpen }) {
   );
 }
 
-function PeekingFilmSlide({ work, frameNumber, onSelect }) {
+function PeekingFilmSlide({ work, lang, copy, frameNumber, onSelect }) {
+  const title = getLocalizedWorkTitle(work, lang);
+
   return (
     <button
       type="button"
       onClick={onSelect}
-      aria-label={`Ver diapositiva ${work.titleesp}`}
+      aria-label={`${copy.viewSlideAria} ${title}`}
       className="group relative block h-64 sm:h-72 w-full cursor-pointer overflow-hidden rounded-xl border border-white/15 bg-forest-dark text-left opacity-60 transition-all duration-300 hover:opacity-90 hover:border-mostaza/45"
     >
       <img
         src={work.uploadimg}
-        alt={work.titleesp}
+        alt={title}
         draggable={false}
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
@@ -113,7 +123,7 @@ function PeekingFilmSlide({ work, frameNumber, onSelect }) {
       </span>
       <div className="absolute inset-x-0 bottom-0 p-5">
         <p className="truncate font-merriweather text-base sm:text-lg font-semibold text-parchment/90">
-          {work.titleesp}
+          {title}
         </p>
       </div>
     </button>
@@ -121,6 +131,8 @@ function PeekingFilmSlide({ work, frameNumber, onSelect }) {
 }
 
 export function WorksListSection() {
+  const { lang, t } = useLanguage();
+  const listCopy = t.works.list;
   const { status, works, fromCache, retry } = useWorks();
   const sectionRef = useRef(null);
   const viewportRef = useRef(null);
@@ -374,19 +386,20 @@ export function WorksListSection() {
     totalSlides > 1 ? (
       <div
         role="tablist"
-        aria-label="Diapositivas de trabajos"
+        aria-label={listCopy.slidesAria}
         className="flex h-[24px] items-center gap-[18px] bg-[#191714] px-[9px]"
       >
         {works.map((work, idx) => {
           const isActive = idx === safeIndex;
+          const localizedTitle = getLocalizedWorkTitle(work, lang);
           return (
             <button
               key={`sprocket-${work.id ?? idx}`}
               type="button"
               role="tab"
               aria-selected={isActive}
-              aria-label={`Ver ${work.titleesp}`}
-              title={work.titleesp}
+              aria-label={`${listCopy.viewWorkAria} ${localizedTitle}`}
+              title={localizedTitle}
               onClick={() => goToSlide(idx)}
               className={`h-[14px] w-[14px] rounded-[3px] transition-all duration-300 cursor-pointer ${isActive
                 ? "bg-salmon scale-110 ring-2 ring-mostaza/80 shadow-[0_0_8px_rgba(248,97,90,0.65)]"
@@ -402,7 +415,7 @@ export function WorksListSection() {
     <section ref={sectionRef} className="bg-parchment pt-12 pb-0 w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <h2 className="font-sacramento text-5xl sm:text-6xl text-salmon text-center">
-          Algunos Trabajos
+          {listCopy.heading}
         </h2>
 
         <div className="flex items-center justify-center gap-2 mt-1">
@@ -412,11 +425,19 @@ export function WorksListSection() {
         </div>
 
         <p className="text-ink-muted text-center max-w-xl mx-auto mt-2 mb-8">
-          ¿Podríamos decir que...<strong>es cine</strong>?
+          {listCopy.cinemaPrefix}
+          <strong>{listCopy.cinemaBold}</strong>
+          {listCopy.cinemaSuffix}
         </p>
       </div>
 
-      {showLoadingReel && <WorkCardSkeletonGrid spinning={hasReachedReel} />}
+      {showLoadingReel && (
+        <WorkCardSkeletonGrid
+          spinning={hasReachedReel}
+          frameLabel={listCopy.loadingReelLabel}
+          loadingAria={listCopy.loadingAria}
+        />
+      )}
 
       {status === "error" && (
         <div className="px-4">
@@ -424,15 +445,13 @@ export function WorksListSection() {
             role="alert"
             className="mx-auto max-w-md rounded-2xl border border-forest/15 bg-white p-6 shadow-ghibli flex flex-col items-center justify-center gap-4 text-center"
           >
-            <p className="text-ink-muted text-base">
-              No se pudieron cargar los trabajos en este momento.
-            </p>
+            <p className="text-ink-muted text-base">{listCopy.errorText}</p>
             <button
               type="button"
               onClick={retry}
               className="rounded-full bg-salmon hover:bg-rojito text-white font-semibold px-6 py-2.5 shadow-ghibli transition-colors"
             >
-              Reintentar
+              {listCopy.retry}
             </button>
           </div>
         </div>
@@ -441,9 +460,7 @@ export function WorksListSection() {
       {status === "success" && totalSlides === 0 && (
         <div className="px-4">
           <div className="mx-auto max-w-md rounded-2xl border border-forest/15 bg-white py-10 px-6 text-center shadow-ghibli">
-            <p className="text-ink-muted">
-              Todavía no hay trabajos para mostrar.
-            </p>
+            <p className="text-ink-muted">{listCopy.emptyText}</p>
           </div>
         </div>
       )}
@@ -495,16 +512,18 @@ export function WorksListSection() {
                     {isLeader ? (
                       <BlankFilmFrame
                         img="/img/diapositiva1.jpeg"
-                        label="INICIO · 35MM"
+                        label={listCopy.leaderLabel}
                       />
                     ) : isTrailer ? (
                       <BlankFilmFrame
                         img="/img/diapositiva2.jpeg"
-                        label="FIN · 35MM"
+                        label={listCopy.trailerLabel}
                       />
                     ) : isActive ? (
                       <ActiveFilmSlide
                         work={item}
+                        lang={lang}
+                        copy={listCopy}
                         frameNumber={frameNumber}
                         isSliding={isSliding || isDragging}
                         onOpen={() => {
@@ -516,6 +535,8 @@ export function WorksListSection() {
                     ) : (
                       <PeekingFilmSlide
                         work={item}
+                        lang={lang}
+                        copy={listCopy}
                         frameNumber={frameNumber}
                         onSelect={() => {
                           if (Date.now() < suppressClickUntilRef.current) return;

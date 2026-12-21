@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TAB_ITEMS } from "../config/navigation";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function BottomTabBar() {
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   if (pathname?.startsWith("/admin")) {
     return null;
@@ -13,11 +15,11 @@ export function BottomTabBar() {
 
   return (
     <nav
-      aria-label="Navegación principal"
+      aria-label={t.nav.ariaLabel}
       className="md:hidden fixed bottom-1.5 inset-x-1.5 z-50 h-16 rounded-b-[20px] bg-parchment/95 backdrop-blur-md border-t border-forest/15 shadow-ghibli"
     >
       <div className="flex h-full w-full items-center justify-around px-2">
-        {TAB_ITEMS.map(({ href, label, Icon }) => {
+        {TAB_ITEMS.map(({ id, href, label, Icon }) => {
           const isActive = pathname === href;
 
           return (
@@ -34,7 +36,7 @@ export function BottomTabBar() {
                 }`}
               >
                 <Icon size={20} color="currentColor" />
-                <span>{label}</span>
+                <span>{t.nav.tabs[id] ?? label}</span>
               </span>
             </Link>
           );

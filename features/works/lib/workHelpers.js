@@ -65,6 +65,20 @@ export function buildWorkPath(work) {
   return `/${encodeURIComponent(work?.titleesp ?? "")}`;
 }
 
+export function getLocalizedWorkTitle(work, lang) {
+  if (!work) return "";
+  return lang === "en"
+    ? work.titleeng || work.titleesp || ""
+    : work.titleesp || work.titleeng || "";
+}
+
+export function getLocalizedWorkMessage(work, lang) {
+  if (!work) return "";
+  return lang === "en"
+    ? work.messageeng || work.messageesp || ""
+    : work.messageesp || work.messageeng || "";
+}
+
 const KNOWN_TECH_MATCHERS = Object.freeze([
   { label: "Next.js", pattern: /\bnext\.?\s*js\b/i },
   { label: "React Native", pattern: /\breact\s*native\b/i },
@@ -113,7 +127,7 @@ export function extractWorkTechnologies(work) {
     );
   }
 
-  const text = `${work.titleesp ?? ""} ${work.messageesp ?? ""}`;
+  const text = `${work.titleesp ?? ""} ${work.messageesp ?? ""} ${work.titleeng ?? ""} ${work.messageeng ?? ""}`;
   if (!text.trim()) {
     return Object.freeze([]);
   }

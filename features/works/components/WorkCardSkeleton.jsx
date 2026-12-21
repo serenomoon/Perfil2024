@@ -2,12 +2,16 @@ import { FilmReelFrame } from "./FilmReelFrame";
 
 const SKELETON_SLIDES = Array.from({ length: 8 }, (_, index) => index);
 
-export function WorkCardSkeletonGrid({ spinning = true }) {
+export function WorkCardSkeletonGrid({
+  spinning = true,
+  frameLabel = "CARGANDO ROLLO...",
+  loadingAria = "Cargando trabajos",
+}) {
   return (
-    <FilmReelFrame frameLabel="CARGANDO ROLLO..." spinning={spinning}>
+    <FilmReelFrame frameLabel={frameLabel} spinning={spinning}>
       <div
         role="status"
-        aria-label="Cargando trabajos"
+        aria-label={loadingAria}
         className="filmstrip-viewport w-full overflow-x-clip"
       >
         <div
