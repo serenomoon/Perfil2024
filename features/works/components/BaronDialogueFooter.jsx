@@ -42,15 +42,6 @@ export function BaronDialogueFooter() {
     const node = sectionRef.current;
     if (!node) return;
 
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      setStep(3);
-      return;
-    }
-
     let timers = [];
     let completed = false;
 

@@ -7,6 +7,10 @@ import { TAB_ITEMS } from "../config/navigation";
 export function BottomTabBar() {
   const pathname = usePathname();
 
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <nav
       aria-label="Navegación principal"

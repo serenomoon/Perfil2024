@@ -79,16 +79,11 @@ const BOUNCE_COOLDOWN_SEC = 0.18;
 
 export function FloatingSusuwatari() {
   const pathname = usePathname();
-  const isDisabled = pathname === "/contact";
+  const isDisabled = pathname === "/contact" || pathname?.startsWith("/admin");
   const spriteRefs = useRef([]);
 
   useEffect(() => {
     if (isDisabled || typeof window === "undefined") return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
 
     const getDocHeight = () =>
       Math.max(document.documentElement.scrollHeight, window.innerHeight);

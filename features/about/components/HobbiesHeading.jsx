@@ -17,17 +17,6 @@ export function HobbiesHeading() {
     const node = containerRef.current;
     if (!node) return;
 
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      setHasEntered(true);
-      setTypedLength(FULL_TITLE.length);
-      setShowCursor(false);
-      return;
-    }
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

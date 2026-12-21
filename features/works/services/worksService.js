@@ -2,10 +2,10 @@ import {
   decodeWorkSlug,
   findWorkBySlug,
   normalizeWorks,
-  sortWorksNewestFirst,
 } from "../lib/workHelpers";
 import { WORKS_ERROR_CODES, WorksServiceError } from "./worksError";
 
+const WORKS_API_ENDPOINT = "/api/works";
 const CACHE_TTL_MS = 60_000;
 
 let cachedWorks = null;
@@ -47,19 +47,6 @@ function withAbortSignal(promise, signal) {
   });
 }
 
-function getApiBaseUrl() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
-
-  if (!apiUrl) {
-    throw new WorksServiceError(
-      WORKS_ERROR_CODES.MISSING_API_URL,
-      "NEXT_PUBLIC_API_URL is not configured."
-    );
-  }
-
-  return apiUrl.replace(/\/+$/, "");
-}
-
 function logServiceError(error) {
   console.error("[worksService] Failed to fetch works", {
     code: error.code,
@@ -70,7 +57,7 @@ function logServiceError(error) {
 }
 
 async function requestWorksFromApi() {
-  const endpoint = `${getApiBaseUrl()}/works`;
+  const endpoint = WORKS_API_ENDPOINT;
 
   let response;
   try {
@@ -108,8 +95,7 @@ async function requestWorksFromApi() {
   }
 
   try {
-    const normalized = normalizeWorks(payload);
-    return sortWorksNewestFirst(normalized);
+    return normalizeWorks(payload);
   } catch (cause) {
     throw new WorksServiceError(
       WORKS_ERROR_CODES.INVALID_RESPONSE,
@@ -117,6 +103,15 @@ async function requestWorksFromApi() {
       { status: response.status, context: { endpoint }, cause }
     );
   }
+}
+
+/**
+ * Clears the in-memory works cache so subsequent reads fetch fresh data.
+ */
+export function invalidateWorksCache() {
+  cachedWorks = null;
+  cachedAt = 0;
+  inFlightRequest = null;
 }
 
 /**

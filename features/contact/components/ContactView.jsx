@@ -57,15 +57,6 @@ export function ContactView() {
       });
     };
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) {
-      applyProgress(1);
-      return;
-    }
-
     // Start at top of cave entrance on mount
     window.scrollTo({ top: 0, behavior: "instant" });
 

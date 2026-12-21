@@ -15,7 +15,9 @@ import { WorkDetailModal } from "./WorkDetailModal";
 const SLIDE_SETTLE_MS = 520;
 const VISIBLE_SPIN_MS = 1100;
 const BRAKE_SETTLE_MS = 1120;
-const SWIPE_THRESHOLD_PX = 40;
+const DRAG_START_PX = 8;
+const FLICK_VELOCITY_THRESHOLD = 0.28; // px/ms
+const INERTIA_PROJECTION_MS = 260;
 
 function BlankFilmFrame({ img, label }) {
   return (
@@ -26,6 +28,7 @@ function BlankFilmFrame({ img, label }) {
       <img
         src={img}
         alt=""
+        draggable={false}
         className="h-full w-full object-cover [filter:contrast(0.92)_saturate(0.72)_brightness(0.94)]"
       />
       {/* Subtle faded vintage 35mm film sheen & vignette */}
@@ -53,6 +56,7 @@ function ActiveFilmSlide({ work, frameNumber, isSliding, onOpen }) {
           <img
             src={work.uploadimg}
             alt={work.titleesp}
+            draggable={false}
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
           <div
@@ -97,6 +101,7 @@ function PeekingFilmSlide({ work, frameNumber, onSelect }) {
       <img
         src={work.uploadimg}
         alt={work.titleesp}
+        draggable={false}
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <div
@@ -118,15 +123,19 @@ function PeekingFilmSlide({ work, frameNumber, onSelect }) {
 export function WorksListSection() {
   const { status, works, fromCache, retry } = useWorks();
   const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
   const [hasReachedReel, setHasReachedReel] = useState(false);
   const [reelReadyToReveal, setReelReadyToReveal] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedModal, setSelectedModal] = useState(null);
   const [isSliding, setIsSliding] = useState(false);
   const [isBraking, setIsBraking] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffsetPx, setDragOffsetPx] = useState(0);
+  const [transitionMs, setTransitionMs] = useState(500);
   const hasPlayedBrakeRef = useRef(false);
   const slideTimerRef = useRef(null);
-  const touchStartRef = useRef(null);
+  const dragStateRef = useRef(null);
   const suppressClickUntilRef = useRef(0);
 
   useEffect(() => {
@@ -211,8 +220,9 @@ export function WorksListSection() {
   const totalSlides = works.length;
   const safeIndex = totalSlides > 0 ? Math.min(activeIndex, totalSlides - 1) : 0;
 
-  const goToSlide = (nextIndex) => {
-    if (nextIndex === safeIndex || nextIndex < 0 || nextIndex >= totalSlides) {
+  const goToSlide = (nextIndex, customDurationMs = 500) => {
+    const clampedIndex = Math.max(0, Math.min(totalSlides - 1, nextIndex));
+    if (clampedIndex === safeIndex) {
       return;
     }
 
@@ -220,41 +230,137 @@ export function WorksListSection() {
       window.clearTimeout(slideTimerRef.current);
     }
 
+    setTransitionMs(customDurationMs);
     setIsSliding(true);
-    setActiveIndex(nextIndex);
+    setActiveIndex(clampedIndex);
     playRandomFilmReelSound();
 
     slideTimerRef.current = window.setTimeout(() => {
       setIsSliding(false);
       slideTimerRef.current = null;
-    }, SLIDE_SETTLE_MS);
+    }, Math.max(SLIDE_SETTLE_MS, customDurationMs + 20));
   };
 
-  const handleTouchStart = (event) => {
-    const touch = event.touches?.[0];
-    if (!touch) return;
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  const getSlideWidthPx = () => {
+    const viewport = viewportRef.current;
+    if (!viewport) return 500;
+    const rawVar = window
+      .getComputedStyle(viewport)
+      .getPropertyValue("--slide-w")
+      .trim();
+    const pct = Number.parseFloat(rawVar) || 50;
+    return Math.max(200, (viewport.clientWidth * pct) / 100);
   };
 
-  const handleTouchEnd = (event) => {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    const touch = event.changedTouches?.[0];
-    if (!start || !touch) return;
+  const handlePointerDown = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    dragStateRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      lastX: event.clientX,
+      lastTime: performance.now(),
+      velocity: 0,
+      slideWidth: getSlideWidthPx(),
+      isHorizontal: false,
+      captured: false,
+    };
+  };
 
-    const deltaX = touch.clientX - start.x;
-    const deltaY = touch.clientY - start.y;
+  const handlePointerMove = (event) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
 
-    if (
-      Math.abs(deltaX) >= SWIPE_THRESHOLD_PX &&
-      Math.abs(deltaX) > Math.abs(deltaY) * 1.2
-    ) {
-      suppressClickUntilRef.current = Date.now() + 260;
-      if (deltaX < 0) {
-        goToSlide(safeIndex + 1);
+    const deltaX = event.clientX - drag.startX;
+    const deltaY = event.clientY - drag.startY;
+
+    if (!drag.isHorizontal) {
+      if (
+        Math.abs(deltaX) > DRAG_START_PX &&
+        Math.abs(deltaX) > Math.abs(deltaY) * 1.15
+      ) {
+        drag.isHorizontal = true;
+        setIsDragging(true);
+        if (viewportRef.current && !drag.captured) {
+          try {
+            viewportRef.current.setPointerCapture(event.pointerId);
+            drag.captured = true;
+          } catch {
+            // Ignore capture errors on synthetic events
+          }
+        }
       } else {
-        goToSlide(safeIndex - 1);
+        return;
       }
+    }
+
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.lastTime);
+    const instantVel = (event.clientX - drag.lastX) / dt;
+    // Exponential smoothing for clean flick velocity
+    drag.velocity = drag.velocity * 0.65 + instantVel * 0.35;
+    drag.lastX = event.clientX;
+    drag.lastTime = now;
+
+    // Free 1:1 drag inside reel bounds, soft rubber-band resistance past start/end
+    const maxRightOffset = safeIndex * drag.slideWidth;
+    const maxLeftOffset = -((totalSlides - 1 - safeIndex) * drag.slideWidth);
+
+    let effectiveOffset = deltaX;
+    if (deltaX > maxRightOffset) {
+      effectiveOffset = maxRightOffset + (deltaX - maxRightOffset) * 0.26;
+    } else if (deltaX < maxLeftOffset) {
+      effectiveOffset = maxLeftOffset + (deltaX - maxLeftOffset) * 0.26;
+    }
+
+    setDragOffsetPx(effectiveOffset);
+  };
+
+  const finishDrag = (event) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    if (drag.captured && viewportRef.current) {
+      try {
+        viewportRef.current.releasePointerCapture(event.pointerId);
+      } catch {
+        // Ignore release errors
+      }
+    }
+
+    const deltaX = event.clientX - drag.startX;
+    const wasHorizontal = drag.isHorizontal;
+    const velocity = drag.velocity;
+    const slideWidth = drag.slideWidth;
+
+    dragStateRef.current = null;
+    setIsDragging(false);
+    setDragOffsetPx(0);
+
+    if (!wasHorizontal) return;
+
+    suppressClickUntilRef.current = Date.now() + 280;
+
+    // Project final resting position using drag distance + flick inertia
+    const projectedDelta = deltaX + velocity * INERTIA_PROJECTION_MS;
+    let slideDelta = Math.round(-projectedDelta / slideWidth);
+
+    // Ensure a quick short flick still advances at least 1 slide
+    if (slideDelta === 0 && Math.abs(velocity) >= FLICK_VELOCITY_THRESHOLD) {
+      slideDelta = velocity < 0 ? 1 : -1;
+    }
+
+    const targetIndex = Math.max(
+      0,
+      Math.min(totalSlides - 1, safeIndex + slideDelta)
+    );
+    const slidesJumped = Math.abs(targetIndex - safeIndex);
+
+    if (slidesJumped > 0) {
+      const momentumDuration = Math.min(920, 480 + (slidesJumped - 1) * 140);
+      goToSlide(targetIndex, momentumDuration);
+    } else {
+      setTransitionMs(380);
     }
   };
 
@@ -348,16 +454,22 @@ export function WorksListSection() {
           bottomTrack={sprocketIndicators}
         >
           <div
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            className="filmstrip-viewport w-full overflow-x-clip touch-pan-y"
+            ref={viewportRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+            className="filmstrip-viewport w-full overflow-x-clip touch-pan-y select-none cursor-grab active:cursor-grabbing"
           >
             <div className={isBraking ? "animate-film-brake" : ""}>
               <div
-                className="flex items-start transition-transform duration-500 ease-out"
+                className="flex items-start"
                 style={{
+                  transition: isDragging
+                    ? "none"
+                    : `transform ${transitionMs}ms cubic-bezier(0.16, 1, 0.3, 1)`,
                   transform: `translateX(calc(50% - (var(--slide-w) * ${safeIndex + 1.5
-                    })))`,
+                    }) + ${dragOffsetPx.toFixed(1)}px))`,
                 }}
               >
               {trackItems.map((item, trackIdx) => {
@@ -394,7 +506,7 @@ export function WorksListSection() {
                       <ActiveFilmSlide
                         work={item}
                         frameNumber={frameNumber}
-                        isSliding={isSliding}
+                        isSliding={isSliding || isDragging}
                         onOpen={() => {
                           if (Date.now() < suppressClickUntilRef.current) return;
                           playRandomFilmReelSound();
@@ -405,7 +517,10 @@ export function WorksListSection() {
                       <PeekingFilmSlide
                         work={item}
                         frameNumber={frameNumber}
-                        onSelect={() => goToSlide(workIdx)}
+                        onSelect={() => {
+                          if (Date.now() < suppressClickUntilRef.current) return;
+                          goToSlide(workIdx);
+                        }}
                       />
                     )}
                   </div>
